@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">Super Smart Bundle Packages</string>
+    <string name="navigation_drawer_open">Open drawer</string>
+    <string name="navigation_drawer_close">Close drawer</string>
+
+    <string name="feedback">Feedback</string>
+    <string name="button_feedback">Send feedback</string>
+    <string name="title_send_feedback">Send feedback</string>
+    <string name="mail_feedback_email">appyeditors@gmail.com</string>
+    <string name="mail_feedback_subject">FEEDBACK</string>
+    <string name="mail_feedback_message">What you think about this App?</string>
+    <string name="get_started">Get Started</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+
+    <string name="mobile">Mobile</string>
+    <string name="wifi">Wifi</string>
+    <string name="last_30_days">Last 30 Days</string>
+    <string name="incoming">Incoming</string>
+    <string name="upload">Upload</string>
+    <string name="letSetting">LteSetting</string>
+    <string name="speedTestH">Speed Test</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="restart_test">Restart Test</string>
+    <string name="mbps">%s Mbps</string>
+
+    <string name="sim1Sg">SIM 1</string>
+    <string name="sim2Sg">SIM 2</string>
+    <string name="siminfo">Sim Info</string>
+    <string name="simOne">SIM 1 information</string>
+    <string name="sim2">SIM 2 information</string>
+
+    <string name="carrierName">Carrier Name:</string>
+    <string name="countryCOde">Country Code:</string>
+    <string name="displayName">Display Name:</string>
+    <string name="mnc">MNC:</string>
+    <string name="speedTest">Speed Test</string>
+    <string name="connecting">Connecting</string>
+    <string name="ip">IP</string>
+    <string name="mac_address">MAC Address</string>
+
+</resources>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+
+    <application
+        android:name=".MyApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/logo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JazzPackageAppMohsin">
+        <activity
+            android:name=".ui.packages.other.CheckMbActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.international.InternationalOffers"
+            android:exported="false" />
+        <activity
+            android:name=".ui.LanguageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.PrivacyPolicyPageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.other.AdvanceBalanceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.other.BalanceCheckActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.ImportantSimCodeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.DeviceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.CityActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.sms.SmsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.internet.InternetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.intro.IntroInfoOneActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.intro.IntroInfoTwoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.intro.GetStartedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.packages.allinone.AllInOneActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.HomeActivity"
+            android:exported="false" />
+
+
+        <activity
+            android:name=".ui.devicecodes.MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.brand.BrandActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.device.DeviceInfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.brand.BrandDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.tip.TipsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.tip.TipsDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.trick.TrickActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.trick.TrickDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.devicecodes.ui.onboarding.OnBoardingScreenActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.fourg.Activities.MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.fourg.Activities.LteModeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.fourg.Activities.BoardingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.fourg.Activities.DataUsageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.fourg.Activities.NetSpeedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.fourg.Activities.SimInfoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.fourg.Activities.SignalStrengthActivity"
+            android:exported="false" />
+
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-8108236472986627~8238620345" />
+
+        <property
+            android:name="android.adservices.AD_SERVICES_CONFIG"
+            android:resource="@xml/gma_ad_services_config"
+            tools:replace="android:resource" />
+
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

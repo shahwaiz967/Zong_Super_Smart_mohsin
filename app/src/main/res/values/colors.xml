@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="main_color">#8AC23E</color>
+    <color name="main_app_color">#8AC23E</color>
+    <color name="zong_green">#8AC23E</color>
+    <color name="zong_green_dark">#74A830</color>
+    <color name="zong_green_light">#E8F5E9</color>
+    <color name="zong_pink">#ED0080</color>
+    <color name="zong_pink_light">#FCE4EC</color>
+    <color name="bg_gray">#F6F8FA</color>
+    <color name="card_grid_bg">#F0F2F5</color>
+    <color name="settings_divider_color">#f7f7f7</color>
+    <color name="text_dark">#212121</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_muted">#9E9E9E</color>
+    <color name="btn_grey">#E0E0E0</color>
+    <color name="tool_circle_cream">#FFF9E6</color>
+</resources>

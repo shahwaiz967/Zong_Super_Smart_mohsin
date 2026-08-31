@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/zong_pink"
+        android:pathData="M24,2 L27.5,6.5 L33,4.5 L34.8,10.1 L40.5,10.2 L40,16 L45,18.8 L42.3,24 L45,29.2 L40,32 L40.5,37.8 L34.8,37.9 L33,43.5 L27.5,41.5 L24,46 L20.5,41.5 L15,43.5 L13.2,37.9 L7.5,37.8 L8,32 L3,29.2 L5.7,24 L3,18.8 L8,16 L7.5,10.2 L13.2,10.1 L15,4.5 L20.5,6.5 Z"/>
+</vector>

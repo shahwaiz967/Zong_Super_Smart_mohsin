@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_language"
+            android:icon="@drawable/ic_settings_lang"
+            android:title="App Language" />
+        <item
+            android:id="@+id/nav_dark_mode"
+            android:icon="@drawable/ic_settings_dark_mode"
+            android:title="Dark Mode" />
+        <item
+            android:id="@+id/nav_remove_ad"
+            android:icon="@drawable/ic_settings_remove_ad"
+            android:title="Remove Ad" />
+        <item
+            android:id="@+id/nav_how_to_use"
+            android:icon="@drawable/ic_settings_how_to_use"
+            android:title="How to use" />
+    </group>
+
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_privacy"
+            android:icon="@drawable/ic_settings_privacy"
+            android:title="Privacy Policy" />
+    </group>
+
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_share"
+            android:icon="@drawable/ic_settings_share"
+            android:title="Share" />
+        <item
+            android:id="@+id/nav_rate"
+            android:icon="@drawable/ic_settings_rate"
+            android:title="Rate us" />
+    </group>
+
+</menu>

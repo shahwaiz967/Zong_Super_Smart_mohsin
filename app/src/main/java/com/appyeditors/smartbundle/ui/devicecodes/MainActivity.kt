@@ -1,0 +1,129 @@
+package com.appyeditors.smartbundle.ui.devicecodes
+
+import android.content.Intent
+import android.content.SharedPreferences
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.appyeditors.smartbundle.R
+import com.appyeditors.smartbundle.ads.AdManager
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
+import com.appyeditors.smartbundle.ads.managers.InterstitialManager
+import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
+import com.appyeditors.smartbundle.databinding.ActivityDevicecodeMainBinding
+import com.appyeditors.smartbundle.ui.devicecodes.ui.brand.BrandActivity
+import com.appyeditors.smartbundle.ui.devicecodes.ui.device.DeviceInfoActivity
+import com.appyeditors.smartbundle.ui.devicecodes.ui.tip.TipsActivity
+import com.appyeditors.smartbundle.ui.devicecodes.ui.trick.TrickActivity
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDevicecodeMainBinding
+    private lateinit var prefs: SharedPreferences
+
+    private val PREFS_NAME = "click_prefs"
+    private val CLICK_COUNT_KEY = "click_count"
+    private var clickCount = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        binding = ActivityDevicecodeMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // Preload general ads
+        InterstitialManager.preload(applicationContext, GlobalVariables.interstitialId)
+        RewardedAdManager.preload(applicationContext)
+
+        // Banner ad
+        AdManager.displayBannerAd(
+            this,
+            binding.adNative,
+            binding.nativeAd,
+            binding.adNativeText,
+            GlobalVariables.balanceBannerType, // collapsible bottom banner
+            "", ""
+        )
+
+        prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+        clickCount = prefs.getInt(CLICK_COUNT_KEY, 0)
+
+        binding.btnMenu.setOnClickListener { finish() }
+
+        // Highly prioritized rewarded ad trigger for Device / Secret codes
+        binding.btnDeviceCode.setOnClickListener {
+            promptUnlockCodes { handleClick(BrandActivity::class.java) }
+        }
+        binding.btnSecretTips.setOnClickListener {
+            promptUnlockCodes { handleClick(TipsActivity::class.java) }
+        }
+        binding.btnSecretTricks.setOnClickListener {
+            promptUnlockCodes { handleClick(TrickActivity::class.java) }
+        }
+        binding.btnDeviceInfo.setOnClickListener {
+            handleClick(DeviceInfoActivity::class.java)
+        }
+    }
+
+    private fun promptUnlockCodes(onUnlocked: () -> Unit) {
+        if (GlobalVariables.rewardedIn4G == 0) {
+            onUnlocked()
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Unlock Secret Codes")
+            .setMessage("Watch a short video ad to unlock secret codes, tips, and tricks!")
+            .setCancelable(true)
+            .setPositiveButton("Unlock Now") { dialog, _ ->
+                dialog.dismiss()
+                RewardedAdManager.show(
+                    activity = this,
+                    adUnitId = GlobalVariables.rewardedId,
+                    remoteFlag = GlobalVariables.rewardedIn4G,
+                    onRewarded = {
+                        onUnlocked()
+                    },
+                    onSkipped = {
+                        AlertDialog.Builder(this@MainActivity)
+                            .setTitle("Unlock Failed")
+                            .setMessage("You must watch the full ad to unlock the secret codes.")
+                            .setPositiveButton("OK", null)
+                            .show()
+                    }
+                )
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun handleClick(target: Class<*>) {
+        clickCount++
+        prefs.edit { putInt(CLICK_COUNT_KEY, clickCount) }
+
+        val intent = Intent(this@MainActivity, target)
+
+        // Show Ad on EVEN clicks, Open Activity on ODD
+        if (clickCount % 2 == 0) {
+            InterstitialManager.show(
+                activity = this,
+                adUnitId = GlobalVariables.interstitialId,
+                remoteFlag = 1
+            ) {
+                startActivity(intent)
+            }
+        } else {
+            startActivity(intent)
+        }
+    }
+}
