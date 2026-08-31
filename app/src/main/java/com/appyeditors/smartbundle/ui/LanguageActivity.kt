@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.databinding.ActivityLanguageBinding
+import androidx.core.content.edit
 
 class LanguageActivity : AppCompatActivity() {
 
@@ -23,25 +24,18 @@ class LanguageActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         prefs = getSharedPreferences("app_settings", MODE_PRIVATE)
-        currentSelectedLang = prefs.getString(PREF_SELECTED_LANG, "English") ?: "English"
+        currentSelectedLang = prefs.getString(PREF_SELECTED_LANG, "en") ?: "en"
 
         setupSelectionState(currentSelectedLang)
 
         // Item Click Listeners
-        binding.itemChinese.setOnClickListener { selectLanguage("Chinese") }
-        binding.itemEnglish.setOnClickListener { selectLanguage("English") }
-        binding.itemHindi.setOnClickListener { selectLanguage("Hindi") }
-        binding.itemItalian.setOnClickListener { selectLanguage("Italian") }
-        binding.itemIndonesian.setOnClickListener { selectLanguage("Indonesian") }
-        binding.itemJapanese.setOnClickListener { selectLanguage("Japanese") }
-        binding.itemKorean.setOnClickListener { selectLanguage("Korean") }
-        binding.itemMalay.setOnClickListener { selectLanguage("Malay") }
-        binding.itemVietnamese.setOnClickListener { selectLanguage("Vietnamese") }
-        binding.itemSpanish.setOnClickListener { selectLanguage("Spanish") }
+        binding.itemEnglish.setOnClickListener { selectLanguage("en") }
+        binding.itemUrdu.setOnClickListener { selectLanguage("ur") }
+        binding.itemArabic.setOnClickListener { selectLanguage("ar") }
 
         // Apply Button
         binding.btnApply.setOnClickListener {
-            prefs.edit().putString(PREF_SELECTED_LANG, currentSelectedLang).apply()
+            prefs.edit { putString(PREF_SELECTED_LANG, currentSelectedLang) }
             Toast.makeText(this, "Language set to $currentSelectedLang", Toast.LENGTH_SHORT).show()
             finish()
         }
@@ -55,16 +49,9 @@ class LanguageActivity : AppCompatActivity() {
     private fun setupSelectionState(selected: String) {
         // Reset all radio buttons and item backgrounds
         val items = listOf(
-            Triple(binding.itemChinese, binding.rbChinese, "Chinese"),
-            Triple(binding.itemEnglish, binding.rbEnglish, "English"),
-            Triple(binding.itemHindi, binding.rbHindi, "Hindi"),
-            Triple(binding.itemItalian, binding.rbItalian, "Italian"),
-            Triple(binding.itemIndonesian, binding.rbIndonesian, "Indonesian"),
-            Triple(binding.itemJapanese, binding.rbJapanese, "Japanese"),
-            Triple(binding.itemKorean, binding.rbKorean, "Korean"),
-            Triple(binding.itemMalay, binding.rbMalay, "Malay"),
-            Triple(binding.itemVietnamese, binding.rbVietnamese, "Vietnamese"),
-            Triple(binding.itemSpanish, binding.rbSpanish, "Spanish")
+            Triple(binding.itemEnglish, binding.rbEnglish, "en"),
+            Triple(binding.itemArabic, binding.rbArabic, "ar"),
+            Triple(binding.itemUrdu, binding.rbUrdu, "ur"),
         )
 
         for (item in items) {

@@ -88,29 +88,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Large native ad in the empty space (Balance / MB Check screens) -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/nativeAdParent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_above="@id/ad_container"
-        android:layout_below="@id/custom_toolbar"
-        android:layout_marginLeft="8dp"
-        android:layout_marginRight="8dp"
-        android:layout_marginTop="4dp"
-        android:background="@color/white"
-        android:visibility="gone">
 
-        <FrameLayout
-            android:id="@+id/nativeAdContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="@dimen/_200sdp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"

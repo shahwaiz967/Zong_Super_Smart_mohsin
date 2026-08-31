@@ -3,6 +3,9 @@ package com.appyeditors.smartbundle.ads.managers
 import android.app.Activity
 import android.util.Log
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
+import com.appyeditors.smartbundle.ads.managers.InterstitialManager.buildDialog
+import com.appyeditors.smartbundle.ads.managers.InterstitialManager.dismissDialog
+import com.appyeditors.smartbundle.ads.managers.InterstitialManager.showDialog
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -28,17 +31,7 @@ object RewardedAdManager {
 
     // ── Pre‑load ──────────────────────────────────────────────────────────────
     fun preload(context: android.content.Context, adUnitId: String = GlobalVariables.rewardedId) {
-        if (mAd != null || adUnitId.isEmpty()) return
-        RewardedAd.load(context, adUnitId, AdRequest.Builder().build(),
-            object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) {
-                    mAd = ad
-                    Log.d(TAG, "Rewarded ad pre‑loaded")
-                }
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    Log.d(TAG, "Rewarded pre‑load failed: ${error.message}")
-                }
-            })
+
     }
 
     // ── Show ──────────────────────────────────────────────────────────────────
@@ -57,7 +50,7 @@ object RewardedAdManager {
         onSkipped: () -> Unit
     ) {
         if (!GlobalVariables.showAds || remoteFlag == 0) {
-            onRewarded()   // Ads disabled globally → treat as rewarded
+            onRewarded()
             return
         }
 
@@ -80,7 +73,6 @@ object RewardedAdManager {
                 }
             }
             ad.show(activity) { _ ->
-                // RewardItem received → user completed the ad
                 userEarned = true
             }
         }
@@ -88,15 +80,17 @@ object RewardedAdManager {
         if (mAd != null) {
             displayAd(mAd!!)
         } else {
-            Log.d(TAG, "Loading rewarded ad on demand…")
+            val dialog = buildDialog(activity)
+            showDialog(activity, dialog)
             RewardedAd.load(activity, adUnitId, AdRequest.Builder().build(),
                 object : RewardedAdLoadCallback() {
                     override fun onAdLoaded(ad: RewardedAd) {
+                        dismissDialog(dialog)
                         mAd = ad
                         displayAd(ad)
                     }
                     override fun onAdFailedToLoad(error: LoadAdError) {
-                        Log.e(TAG, "Load failed: ${error.message}")
+                        dismissDialog(dialog)
                         onSkipped()
                     }
                 })

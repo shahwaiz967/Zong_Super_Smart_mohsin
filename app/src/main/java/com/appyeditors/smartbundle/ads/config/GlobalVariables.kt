@@ -27,7 +27,7 @@ object GlobalVariables {
 
     // ─── Splash config ─────────────────────────────────────────────────────────
     /** 1 = App Open, 2 = Interstitial, 0 = No ad */
-    var splashAdType: Int = 2
+    var splashAdType: Int = 1
     var splashLoadingTimerMs: Long = 16_000L
 
     // ─── Interstitial feature flags (1 = enabled, 0 = disabled) ────────────────
@@ -41,6 +41,7 @@ object GlobalVariables {
 
     // ─── Native ad feature flags ───────────────────────────────────────────────
     var nativeInPackageLists: Int = 1         // Every 3rd card in SMS/Internet/AllInOne lists
+    var bannerAdType: Int = 1
     var nativeInBalanceCheck: Int = 1         // Large native in Balance/MB/Advance screens
     var nativeInCityList: Int = 1             // Between 1st and 2nd city item
 

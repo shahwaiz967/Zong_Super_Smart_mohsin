@@ -15,6 +15,8 @@ import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
+import com.appyeditors.smartbundle.ads.AdManager
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 //import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.databinding.ActivityOnboardingKotlinBinding
 
@@ -34,12 +36,15 @@ class OnBoardingScreenActivity : AppCompatActivity(), OnNextButtonClickListener 
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        AdManager.displayBannerAd(
+            context = this,
+            adLayout = binding.adNative,
+            parentLayout = binding.nativeAd,
+            loadingText = binding.adNativeText,
+            adType =3,
+            bannerId = GlobalVariables.collapsibleBannerId, nativeId = ""
+        )
 
-//        AdManager.displayBannerAd(
-//            this, findViewById(R.id.adNative),
-//            findViewById(R.id.nativeAd),
-//            findViewById(R.id.adNativeText), 5, "", ""
-//        )
 
 
         fragments = listOf(

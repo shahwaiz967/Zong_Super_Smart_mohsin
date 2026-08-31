@@ -211,7 +211,7 @@ object InterstitialManager {
             })
     }
 
-    private fun buildDialog(activity: Activity): Dialog {
+     fun buildDialog(activity: Activity): Dialog {
         return try {
             Dialog(activity).apply {
                 val view = LayoutInflater.from(activity).inflate(R.layout.dialog_ad_loading, null)
@@ -225,7 +225,7 @@ object InterstitialManager {
         }
     }
 
-    private fun showDialog(activity: Activity, dialog: Dialog) {
+     fun showDialog(activity: Activity, dialog: Dialog) {
         try {
             if (!activity.isFinishing && !activity.isDestroyed) dialog.show()
         } catch (e: Exception) {
@@ -233,7 +233,7 @@ object InterstitialManager {
         }
     }
 
-    private fun dismissDialog(dialog: Dialog) {
+     fun dismissDialog(dialog: Dialog) {
         try { if (dialog.isShowing) dialog.dismiss() } catch (e: Exception) {
             Log.e(TAG, "Error dismissing dialog: ${e.message}")
         }

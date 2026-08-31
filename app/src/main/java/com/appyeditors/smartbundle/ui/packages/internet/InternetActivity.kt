@@ -11,6 +11,7 @@ import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityAllMainBinding
+import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
 class InternetActivity : AppCompatActivity() {
 
@@ -31,15 +32,17 @@ class InternetActivity : AppCompatActivity() {
         }
 
         // Collapsible banner
-        AdManager.displayBannerAd(
-            this,
-            findViewById(R.id.adNative),
-            findViewById(R.id.nativeAd),
-            findViewById(R.id.adNativeText),
-            GlobalVariables.internetBannerType,
-            "",
-            ""
-        )
+        if (GlobalVariables.bannerAdType.isAdAvailable)
+            AdManager.displayBannerAd(
+                context = this,
+                adLayout = binding.adNative,
+                parentLayout = binding.nativeAd,
+                loadingText = binding.adNativeText,
+                adType = if (GlobalVariables.bannerAdType == 1) 2 else 5,
+                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+            )
+
+
 
         binding.back.setOnClickListener { finish() }
         binding.title.text = "Internet Offers"
@@ -55,7 +58,8 @@ class InternetActivity : AppCompatActivity() {
         binding.tabs.setupWithViewPager(binding.viewPager)
 
         // ── Interstitial on tab switch ─────────────────────────────────────────
-        binding.tabs.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+        binding.tabs.addOnTabSelectedListener(object :
+            com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: com.google.android.material.tabs.TabLayout.Tab?) {
                 val newTab = tab?.position ?: 0
                 if (newTab != currentTab) {
@@ -63,17 +67,20 @@ class InternetActivity : AppCompatActivity() {
                     currentTab = newTab
                     if (GlobalVariables.interstitialOnTabSwitch == 1) {
                         InterstitialManager.show(
-                            activity   = this@InternetActivity,
-                            adUnitId   = GlobalVariables.interstitialId,
+                            activity = this@InternetActivity,
+                            adUnitId = GlobalVariables.interstitialId,
                             remoteFlag = GlobalVariables.interstitialOnTabSwitch
                         )
                     }
                 }
             }
+
             override fun onTabUnselected(tab: com.google.android.material.tabs.TabLayout.Tab?) {}
             override fun onTabReselected(tab: com.google.android.material.tabs.TabLayout.Tab?) {}
         })
     }
 
-    override fun onBackPressed() { finish() }
+    override fun onBackPressed() {
+        finish()
+    }
 }

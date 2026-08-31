@@ -13,3 +13,5 @@ fun Int.signalStrength(): Int {
         10
     }
 }
+
+val Int.isAdAvailable get() = this!=404

@@ -19,6 +19,7 @@ import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 import com.appyeditors.smartbundle.databinding.ActivityMainsBinding
 import com.appyeditors.smartbundle.ui.SettingsActivity
 import com.appyeditors.smartbundle.ui.fourg.BaseActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 import com.appyeditors.smartbundle.ui.fourg.utils.newScreen
 
 class MainActivity : BaseActivity() {
@@ -37,19 +38,14 @@ class MainActivity : BaseActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        // Native/Collapsible ad inside 4G screen
         AdManager.displayBannerAd(
-            this,
-            binding.adNative,
-            binding.nativeAd,
-            binding.adNativeText,
-            GlobalVariables.balanceBannerType, // collapsible banner bottom
-            "", ""
+            context = this,
+            adLayout = binding.adNative,
+            parentLayout = binding.nativeAd,
+            loadingText = binding.adNativeText,
+            adType =3,
+            bannerId = GlobalVariables.collapsibleBannerId, nativeId = ""
         )
-
-        // Pre-load rewarded ad
-        RewardedAdManager.preload(applicationContext)
 
         buttonClicks()
 

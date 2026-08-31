@@ -17,6 +17,7 @@ import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
 import com.appyeditors.smartbundle.model.Package1
+import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
 class AdvanceBalanceActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOtherBinding
@@ -35,28 +36,15 @@ class AdvanceBalanceActivity : AppCompatActivity() {
             insets
         }
 
-        // Collapsible banner at bottom
-        AdManager.displayBannerAd(
-            this,
-            binding.adNative,
-            binding.nativeAd,
-            binding.adNativeText,
-            GlobalVariables.balanceBannerType,
-            "", ""
-        )
-
-        // Large media native ad in empty space
-        if (GlobalVariables.nativeInBalanceCheck == 1) {
-            binding.nativeAdParent.visibility = View.VISIBLE
+        if (GlobalVariables.bannerAdType.isAdAvailable)
             AdManager.displayBannerAd(
-                this,
-                binding.nativeAdContainer,
-                binding.nativeAdParent,
-                null,
-                5,   // type 5 = media native
-                "", GlobalVariables.nativeId
+                context = this,
+                adLayout = binding.adNative,
+                parentLayout = binding.nativeAd,
+                loadingText = binding.adNativeText,
+                adType = if (GlobalVariables.bannerAdType == 1) 3 else 5,
+                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
             )
-        }
 
         binding.title.text = "Advanced Balance Check"
         binding.back.setOnClickListener { finish() }

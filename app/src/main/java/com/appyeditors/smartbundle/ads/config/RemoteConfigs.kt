@@ -81,6 +81,7 @@ class RemoteConfigs {
 
     // ── Banner / Native flags ─────────────────────────────────────────────────
     private fun applyBannerNativeFlags() {
+        GlobalVariables.bannerAdType = int("appBannerAdType", GlobalVariables.bannerAdType)
         GlobalVariables.nativeInPackageLists = int("nativeInPackageLists", GlobalVariables.nativeInPackageLists)
         GlobalVariables.nativeInBalanceCheck = int("nativeInBalanceCheck", GlobalVariables.nativeInBalanceCheck)
         GlobalVariables.nativeInCityList     = int("nativeInCityList",     GlobalVariables.nativeInCityList)

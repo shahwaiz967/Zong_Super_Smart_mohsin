@@ -9,7 +9,9 @@ import com.appyeditors.smartbundle.fbAds.FbAdmanager
 import com.facebook.ads.NativeAdLayout
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivityAllMainBinding
+import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
 class AllInOneActivity : AppCompatActivity() {
 
@@ -30,24 +32,16 @@ class AllInOneActivity : AppCompatActivity() {
             insets
         }
 
-        AdManager.displayBannerAd(
-            this,
-            findViewById(R.id.adNative),
-            findViewById(R.id.nativeAd),
-            findViewById(R.id.adNativeText), 1, "", ""
-        )
+        if (GlobalVariables.bannerAdType.isAdAvailable)
+            AdManager.displayBannerAd(
+                context = this,
+                adLayout = binding.adNative,
+                parentLayout = binding.nativeAd,
+                loadingText = binding.adNativeText,
+                adType = 5,
+                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+            )
 
-
-//        fbAdmanager = FbAdmanager(this)
-//        val adContainer = findViewById<NativeAdLayout>(R.id.adLayout)
-//
-//        // Clear previous ad
-//        adContainer.removeAllViews()
-//        fbAdmanager!!.loadFbNativeBanner(
-//            this@AllInOneActivity,
-//            getString(R.string.facebook_native_banner_id),
-//            findViewById(R.id.adLayout)
-//        )
 
         binding.back.setOnClickListener {
             finish()

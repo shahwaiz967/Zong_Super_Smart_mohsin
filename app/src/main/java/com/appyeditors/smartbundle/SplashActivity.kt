@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.config.RemoteConfigs
+import com.appyeditors.smartbundle.ads.managers.AppOpenSplashManager
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 import com.appyeditors.smartbundle.databinding.ActivitySplashBinding
@@ -191,17 +192,17 @@ class SplashActivity : AppCompatActivity() {
         if (!GlobalVariables.showAds || !isInternetAvailable()) return
 
         when (GlobalVariables.splashAdType) {
-            2 -> {
-                Log.d(TAG, "Loading splash interstitial")
-                InterstitialManager.loadSplashAd(
+            1, 2 -> {
+                Log.d(TAG, "Loading splash app open ad")
+                AppOpenSplashManager.loadSplashAd(
                     activity = this,
-                    adUnitId = GlobalVariables.interstitialSplashId,
+                    adUnitId = GlobalVariables.appOpenId,
                     onLoaded = {
-                        Log.d(TAG, "Splash interstitial loaded")
+                        Log.d(TAG, "Splash app open ad loaded")
                         isAdLoaded = true
                     },
                     onFailed = {
-                        Log.d(TAG, "Splash interstitial failed")
+                        Log.d(TAG, "Splash app open ad failed")
                         isAdLoaded = false
                     }
                 )
@@ -221,7 +222,7 @@ class SplashActivity : AppCompatActivity() {
             navigateToNext(); return
         }
 
-        if (isAdLoaded && InterstitialManager.isSplashAdReady()) {
+        if (isAdLoaded && AppOpenSplashManager.isSplashAdReady()) {
             loadingDialog?.dismiss()
             showLoadedSplashAd()
             return
@@ -233,7 +234,7 @@ class SplashActivity : AppCompatActivity() {
         Handler(Looper.getMainLooper()).postDelayed({
             if (isFinishing || isDestroyed || hasNavigated) return@postDelayed
             loadingDialog?.dismiss()
-            if (isAdLoaded && InterstitialManager.isSplashAdReady()) {
+            if (isAdLoaded && AppOpenSplashManager.isSplashAdReady()) {
                 showLoadedSplashAd()
             } else {
                 Log.d(TAG, "Ad not ready after timeout — navigating")
@@ -244,7 +245,7 @@ class SplashActivity : AppCompatActivity() {
 
     private fun showLoadedSplashAd() {
         if (isFinishing || isDestroyed || hasNavigated) return
-        val shown = InterstitialManager.showLoadedSplashAd(this) {
+        val shown = AppOpenSplashManager.showLoadedSplashAd(this) {
             navigateToNext()
         }
         if (!shown) navigateToNext()

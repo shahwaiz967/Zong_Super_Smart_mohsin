@@ -39,7 +39,7 @@ import com.appyeditors.smartbundle.databinding.DialogAdBinding
 
 
 object AdManager {
-    
+
     private var bannerAd: AdView? = null
     private var nativeAd: NativeAd? = null
     private var interstitialAd: InterstitialAd? = null
@@ -51,44 +51,68 @@ object AdManager {
 
     // Display different types of ads
     fun displayBannerAd(
-        context: Context, 
+        context: Context,
         adLayout: FrameLayout,
         parentLayout: ConstraintLayout,
-        loadingText: TextView?, 
-        adType: Int, 
-        bannerId: String, 
+        loadingText: TextView?,
+        adType: Int,
+        bannerId: String,
         nativeId: String
     ) {
+        parentLayout.visibility = View.VISIBLE
         when (adType) {
             1 -> loadBanner(context, adLayout, loadingText, bannerId)
-            2 -> loadCollapsibleBanner(context, adLayout, parentLayout, "top", bannerId, loadingText)
-            3 -> loadCollapsibleBanner(context, adLayout, parentLayout, "bottom", bannerId, loadingText)
+            2 -> loadCollapsibleBanner(
+                context,
+                adLayout,
+                parentLayout,
+                "top",
+                bannerId,
+                loadingText
+            )
+
+            3 -> loadCollapsibleBanner(
+                context,
+                adLayout,
+                parentLayout,
+                "bottom",
+                bannerId,
+                loadingText
+            )
+
             4 -> {
                 adLayout.minimumHeight = noMediaNativeHeight(context)
                 val safeText4 = loadingText ?: TextView(context)
                 loadNativeAdNoMedia(context, adLayout, safeText4, nativeId)
             }
+
             5 -> {
                 adLayout.minimumHeight = mediaNativeHeight(context)
                 val safeText5 = loadingText ?: TextView(context)
                 loadNativeAdWithMedia(context, adLayout, safeText5, nativeId)
             }
+
             else -> parentLayout.visibility = View.GONE
         }
     }
 
-    fun noMediaNativeHeight(context: Context) : Int {
+    fun noMediaNativeHeight(context: Context): Int {
         return context.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._80sdp)
     }
 
-    fun mediaNativeHeight(context: Context) : Int {
+    fun mediaNativeHeight(context: Context): Int {
         return context.resources.getDimensionPixelSize(com.intuit.sdp.R.dimen._200sdp)
     }
 
     // Native ad without media
-    private fun loadNativeAdNoMedia(context: Context, container: FrameLayout, loadingText: TextView, nativeId: String) {
+    private fun loadNativeAdNoMedia(
+        context: Context,
+        container: FrameLayout,
+        loadingText: TextView,
+        nativeId: String
+    ) {
         val adUnitId = GlobalVariables.nativeId
-        
+
         val builder = AdLoader.Builder(context, adUnitId)
         builder.forNativeAd { ad ->
             nativeAd?.destroy()
@@ -118,9 +142,14 @@ object AdManager {
     }
 
     // Native ad with media
-    private fun loadNativeAdWithMedia(context: Context, container: FrameLayout, loadingText: TextView, nativeId: String) {
+    private fun loadNativeAdWithMedia(
+        context: Context,
+        container: FrameLayout,
+        loadingText: TextView,
+        nativeId: String
+    ) {
         val adUnitId = GlobalVariables.nativeId
-        
+
         val builder = AdLoader.Builder(context, adUnitId)
         builder.forNativeAd { ad ->
             nativeAd?.destroy()
@@ -165,7 +194,7 @@ object AdManager {
         adView.bodyView = adView.findViewById(R.id.ad_body)
         adView.priceView = adView.findViewById(R.id.ad_price)
         adView.storeView = adView.findViewById(R.id.ad_store)
-        
+
         if (hasMedia) {
             adView.mediaView = adView.findViewById(R.id.ad_media)
         }
@@ -225,9 +254,14 @@ object AdManager {
     }
 
     // Load regular banner ad
-    private fun loadBanner(context: Context, adLayout: FrameLayout, loadingText: TextView?, bannerId: String) {
+    private fun loadBanner(
+        context: Context,
+        adLayout: FrameLayout,
+        loadingText: TextView?,
+        bannerId: String
+    ) {
         val adUnitId = GlobalVariables.bannerId
-        
+
         bannerAd = AdView(context)
         bannerAd?.adUnitId = adUnitId
         bannerAd?.setAdSize(getAdSize(context, adLayout))
@@ -251,15 +285,15 @@ object AdManager {
 
     // Load collapsible banner ad
     private fun loadCollapsibleBanner(
-        context: Context, 
+        context: Context,
         adLayout: FrameLayout,
         parentLayout: ConstraintLayout,
-        position: String, 
-        bannerId: String, 
+        position: String,
+        bannerId: String,
         loadingText: TextView?
     ) {
         val adUnitId = GlobalVariables.collapsibleBannerId
-        
+
         val adView = AdView(context)
         adView.setAdSize(getAdSize(context, adLayout))
         adView.adUnitId = adUnitId
@@ -276,20 +310,19 @@ object AdManager {
         adView.adListener = object : AdListener() {
             override fun onAdFailedToLoad(error: LoadAdError) {
                 Log.d("AD_ERROR", error.message)
+                parentLayout.visibility = View.GONE
             }
 
             override fun onAdLoaded() {
-                loadingText?.visibility = View.GONE
+                hideLoadingText(context, loadingText)
             }
         }
     }
 
 
-
-
     // Hide loading text based on context
     private fun hideLoadingText(context: Context, loadingText: TextView?) {
-        //loadingText?.visibility = if (context is SplashScreen) View.INVISIBLE else View.GONE
+        loadingText?.visibility = View.GONE
     }
 
     // Calculate ad size
@@ -298,12 +331,12 @@ object AdManager {
         val display = windowManager.defaultDisplay
         val bounds = Rect()
         display.getRectSize(bounds)
-        
+
         var adWidthPixels = adContainer.width.toFloat()
         if (adWidthPixels == 0f) {
             adWidthPixels = bounds.width().toFloat()
         }
-        
+
         val density = context.resources.displayMetrics.density
         val adWidth = (adWidthPixels / density).toInt()
         return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, adWidth)
@@ -329,7 +362,7 @@ object AdManager {
 
     fun loadInterstitialAd(context: Context) {
         if (interstitialAd != null) return
-        
+
         val adRequest = AdRequest.Builder().build()
         InterstitialAd.load(
             context,
@@ -347,7 +380,11 @@ object AdManager {
             }
         )
     }
-    private fun showInterstitial(context: Context, onAdDismissed: (FullScreenContentCallback) -> Unit) {
+
+    private fun showInterstitial(
+        context: Context,
+        onAdDismissed: (FullScreenContentCallback) -> Unit
+    ) {
         if (interstitialAd != null) {
             interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdImpression() {
@@ -373,20 +410,20 @@ object AdManager {
             }
             interstitialAd?.show(context as Activity)
         } else {
-            onAdDismissed(object : FullScreenContentCallback(){})
+            onAdDismissed(object : FullScreenContentCallback() {})
             loadInterstitialAd(context)
         }
     }
+
     fun tryShowAdWhenReady(activity: Activity, callBack: (FullScreenContentCallback) -> Unit) {
         val now = System.currentTimeMillis()
         if (interstitialAd != null && now - lastAdTime >= 30_000) {
-            showInterstitial(activity){
+            showInterstitial(activity) {
                 callBack.invoke(it)
             }
             lastAdTime = now
-        }
-        else{
-            callBack.invoke(object : FullScreenContentCallback(){})
+        } else {
+            callBack.invoke(object : FullScreenContentCallback() {})
         }
     }
 }

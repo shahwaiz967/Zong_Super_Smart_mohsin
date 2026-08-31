@@ -62,9 +62,11 @@ class HomeActivity : AppCompatActivity() {
 
         // Banner ad at bottom
         AdManager.displayBannerAd(
-            this, findViewById(R.id.adBanner),
-            findViewById(R.id.bannerAd),
-            findViewById(R.id.adNativeText), 1, "", ""
+            context = this, adLayout = findViewById(R.id.adBanner),
+            parentLayout = findViewById(R.id.bannerAd),
+            loadingText = findViewById(R.id.adNativeText), adType = 3,
+            bannerId = GlobalVariables.collapsibleBannerId,
+            nativeId = ""
         )
 
         // ---- SharedPrefs ----
@@ -77,13 +79,38 @@ class HomeActivity : AppCompatActivity() {
 
         binding.navigationView.setNavigationItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_language -> { startActivity(Intent(this, LanguageActivity::class.java)) }
-                R.id.nav_dark_mode -> { startActivity(Intent(this, SettingsActivity::class.java)) }
-                R.id.nav_remove_ad -> { Toast.makeText(this, "Ad-Free version coming soon!", Toast.LENGTH_SHORT).show() }
-                R.id.nav_how_to_use -> { startActivity(Intent(this, com.appyeditors.smartbundle.ui.devicecodes.ui.tip.TipsActivity::class.java)) }
-                R.id.nav_privacy -> { startActivity(Intent(this, PrivacyPolicyPageActivity::class.java)) }
-                R.id.nav_share -> { shareApp() }
-                R.id.nav_rate -> { rateUs() }
+                R.id.nav_language -> {
+                    startActivity(Intent(this, LanguageActivity::class.java))
+                }
+
+                R.id.nav_dark_mode -> {
+                    startActivity(Intent(this, SettingsActivity::class.java))
+                }
+
+                R.id.nav_remove_ad -> {
+                    Toast.makeText(this, "Ad-Free version coming soon!", Toast.LENGTH_SHORT).show()
+                }
+
+                R.id.nav_how_to_use -> {
+                    startActivity(
+                        Intent(
+                            this,
+                            com.appyeditors.smartbundle.ui.devicecodes.ui.tip.TipsActivity::class.java
+                        )
+                    )
+                }
+
+                R.id.nav_privacy -> {
+                    startActivity(Intent(this, PrivacyPolicyPageActivity::class.java))
+                }
+
+                R.id.nav_share -> {
+                    shareApp()
+                }
+
+                R.id.nav_rate -> {
+                    rateUs()
+                }
             }
             binding.drawerLayout.closeDrawers()
             true
@@ -94,7 +121,14 @@ class HomeActivity : AppCompatActivity() {
         binding.btnCategorySms.setOnClickListener { handleClick(SmsActivity::class.java) }
         binding.btnCategoryInternet.setOnClickListener { handleClick(InternetActivity::class.java) }
         binding.btnCategoryCity.setOnClickListener { handleClick(CityActivity::class.java) }
-        binding.btnCategoryHybrid.setOnClickListener { startActivity(Intent(this, InternationalOffers::class.java)) }
+        binding.btnCategoryHybrid.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    InternationalOffers::class.java
+                )
+            )
+        }
         binding.btnCategoryDevice.setOnClickListener { handleClick(DeviceActivity::class.java) }
 
         // Banners & Promo Cards
@@ -124,7 +158,14 @@ class HomeActivity : AppCompatActivity() {
         binding.mbCheckImg.setOnClickListener { handleClick(CheckMbActivity::class.java) }
         binding.advanceCheckImg.setOnClickListener { handleClick(AdvanceBalanceActivity::class.java) }
         binding.balancedCheckImg.setOnClickListener { handleClick(BalanceCheckActivity::class.java) }
-        binding.globalofer.setOnClickListener { startActivity(Intent(this, InternationalOffers::class.java)) }
+        binding.globalofer.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    InternationalOffers::class.java
+                )
+            )
+        }
         binding.mbCheckBtn.setOnClickListener { handleClick(CheckMbActivity::class.java) }
         binding.advanceCheckBtn.setOnClickListener { handleClick(AdvanceBalanceActivity::class.java) }
         binding.balancedCheckBtn.setOnClickListener { handleClick(BalanceCheckActivity::class.java) }
@@ -173,7 +214,7 @@ class HomeActivity : AppCompatActivity() {
                 .setView(dialogView)
                 .setCancelable(true)
                 .create()
-            
+
             dialogView.findViewById<android.view.View>(R.id.btnCancel)?.setOnClickListener {
                 dialog.dismiss()
             }
@@ -207,7 +248,8 @@ class HomeActivity : AppCompatActivity() {
         _Intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.mail_feedback_subject))
         _Intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.mail_feedback_message))
         startActivity(Intent.createChooser(_Intent, getString(R.string.title_send_feedback)))
-        Toast.makeText(this@HomeActivity, "Please Send Email for FEEDBACK!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this@HomeActivity, "Please Send Email for FEEDBACK!", Toast.LENGTH_SHORT)
+            .show()
     }
 
     private fun shareApp() {

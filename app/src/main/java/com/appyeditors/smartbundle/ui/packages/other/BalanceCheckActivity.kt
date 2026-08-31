@@ -1,22 +1,20 @@
 package com.appyeditors.smartbundle.ui.packages.other
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.adapter.PacakagesOtherAdapter
 import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
 import com.appyeditors.smartbundle.model.Package1
+import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
 class BalanceCheckActivity : AppCompatActivity() {
     private lateinit var binding: ActivityOtherBinding
@@ -36,27 +34,18 @@ class BalanceCheckActivity : AppCompatActivity() {
         }
 
         // Collapsible banner at bottom
-        AdManager.displayBannerAd(
-            this,
-            binding.adNative,
-            binding.nativeAd,
-            binding.adNativeText,
-            GlobalVariables.balanceBannerType,
-            "", ""
-        )
-
-        // Large media native ad in empty space
-        if (GlobalVariables.nativeInBalanceCheck == 1) {
-            binding.nativeAdParent.visibility = View.VISIBLE
+        if (GlobalVariables.bannerAdType.isAdAvailable) {
             AdManager.displayBannerAd(
-                this,
-                binding.nativeAdContainer,
-                binding.nativeAdParent,
-                null,
-                5,   // type 5 = media native
-                "", GlobalVariables.nativeId
+                context = this,
+                adLayout = binding.adNative,
+                parentLayout = binding.nativeAd,
+                loadingText = binding.adNativeText,
+                adType = if (GlobalVariables.bannerAdType == 1) 5 else  3,
+                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
             )
         }
+
+
 
         binding.title.text = "Balance Check"
         binding.back.setOnClickListener { finish() }
@@ -73,8 +62,8 @@ class BalanceCheckActivity : AppCompatActivity() {
         adapter.setOnDialClickListener { ussdCode ->
             if (GlobalVariables.interstitialOnDialButton == 1) {
                 InterstitialManager.show(
-                    activity   = this,
-                    adUnitId   = GlobalVariables.interstitialId,
+                    activity = this,
+                    adUnitId = GlobalVariables.interstitialId,
                     remoteFlag = GlobalVariables.interstitialOnDialButton
                 ) {
                     dialCode(ussdCode)
@@ -88,9 +77,8 @@ class BalanceCheckActivity : AppCompatActivity() {
     private fun dialCode(code: String) {
         try {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:${Uri.encode(code)}")))
-        } catch (e: Exception) { /* ignore */ }
+        } catch (e: Exception) { /* ignore */
+        }
     }
 
-    @SuppressLint("MissingSuperCall")
-    override fun onBackPressed() { finish() }
 }
