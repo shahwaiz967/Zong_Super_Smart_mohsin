@@ -1,6 +1,7 @@
 package com.appyeditors.smartbundle.ads.config
 
 import android.util.Log
+import com.appyeditors.smartbundle.BuildConfig
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException
@@ -60,13 +61,15 @@ class RemoteConfigs {
 
     // ── Ad Unit IDs ──────────────────────────────────────────────────────────
     private fun applyAdIds() {
-        GlobalVariables.bannerId             = str("bannerId",            GlobalVariables.bannerId)
-        GlobalVariables.collapsibleBannerId  = str("collapsibleBannerId", GlobalVariables.collapsibleBannerId)
-        GlobalVariables.interstitialId       = str("interstitialId",      GlobalVariables.interstitialId)
-        GlobalVariables.interstitialSplashId = str("interstitialSplashId",GlobalVariables.interstitialSplashId)
-        GlobalVariables.nativeId             = str("nativeId",            GlobalVariables.nativeId)
-        GlobalVariables.appOpenId            = str("appOpenId",           GlobalVariables.appOpenId)
-        GlobalVariables.rewardedId           = str("rewardedId",          GlobalVariables.rewardedId)
+        if(!BuildConfig.DEBUG){
+            GlobalVariables.bannerId             = str("bannerId",            GlobalVariables.bannerId)
+            GlobalVariables.collapsibleBannerId  = str("collapsibleBannerId", GlobalVariables.collapsibleBannerId)
+            GlobalVariables.interstitialId       = str("interstitialId",      GlobalVariables.interstitialId)
+            GlobalVariables.interstitialSplashId = str("interstitialSplashId",GlobalVariables.interstitialSplashId)
+            GlobalVariables.nativeId             = str("nativeId",            GlobalVariables.nativeId)
+            GlobalVariables.appOpenId            = str("appOpenId",           GlobalVariables.appOpenId)
+            GlobalVariables.rewardedId           = str("rewardedId",          GlobalVariables.rewardedId)
+        }
     }
 
     // ── Interstitial feature flags ────────────────────────────────────────────

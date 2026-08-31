@@ -9,6 +9,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.appopen.AppOpenAd
 import com.google.android.gms.ads.appopen.AppOpenAd.AppOpenAdLoadCallback
 import com.appyeditors.smartbundle.MyApplication
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.utils.UtilSharedPrefereces
 import java.util.Date
 
@@ -30,9 +31,8 @@ class AppOpenManager {
         val request = adRequest
         AppOpenAd.load(
             activity,
-            "ca-app-pub-8108236472986627/2795093100",
+            GlobalVariables.appOpenId,
             request,
-            AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT,
             object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {
                     appOpenAd = ad

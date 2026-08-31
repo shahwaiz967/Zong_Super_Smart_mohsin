@@ -63,7 +63,7 @@ class HomeActivity : AppCompatActivity() {
         // Banner ad at bottom
         AdManager.displayBannerAd(
             context = this, adLayout = findViewById(R.id.adBanner),
-            parentLayout = findViewById(R.id.bannerAd),
+            parentLayout = findViewById(R.id.ad_container),
             loadingText = findViewById(R.id.adNativeText), adType = 3,
             bannerId = GlobalVariables.collapsibleBannerId,
             nativeId = ""

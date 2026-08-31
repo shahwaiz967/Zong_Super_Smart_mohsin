@@ -59,6 +59,8 @@ object AdManager {
         bannerId: String,
         nativeId: String
     ) {
+
+        Log.d("AdManager", "displayBannerAd: Type: $adType")
         parentLayout.visibility = View.VISIBLE
         when (adType) {
             1 -> loadBanner(context, adLayout, loadingText, bannerId)

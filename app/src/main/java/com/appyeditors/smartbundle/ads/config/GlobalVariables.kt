@@ -1,5 +1,7 @@
 package com.appyeditors.smartbundle.ads.config
 
+import com.appyeditors.smartbundle.BuildConfig
+
 /**
  * Central store for all Remote Config–driven flags and ad IDs.
  * Defaults are used when Firebase Remote Config is unavailable (no internet / first install).
@@ -17,13 +19,13 @@ object GlobalVariables {
     var showAds: Boolean = true
 
     // ─── Ad Unit IDs ───────────────────────────────────────────────────────────
-    var bannerId            = "ca-app-pub-8108236472986627/8514469434"
-    var collapsibleBannerId = "ca-app-pub-8108236472986627/8514469434"
-    var interstitialId      = "ca-app-pub-8108236472986627/9639848849"
-    var interstitialSplashId = "ca-app-pub-8108236472986627/9639848849"
-    var nativeId            = "ca-app-pub-8108236472986627/3262142758"
-    var appOpenId           = "ca-app-pub-8108236472986627/2795093100"
-    var rewardedId          = "ca-app-pub-3940256099942544/5224354917" // TODO: Replace with real rewarded ID
+    var bannerId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/6300978111" else "ca-app-pub-8108236472986627/8514469434"
+    var collapsibleBannerId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9214589741" else "ca-app-pub-8108236472986627/8514469434"
+    var interstitialId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/1033173712" else "ca-app-pub-8108236472986627/9639848849"
+    var interstitialSplashId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/1033173712" else "ca-app-pub-8108236472986627/9639848849"
+    var nativeId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/2247696110" else "ca-app-pub-8108236472986627/3262142758"
+    var appOpenId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9257395921" else "ca-app-pub-8108236472986627/2795093100"
+    var rewardedId = "ca-app-pub-3940256099942544/5224354917"
 
     // ─── Splash config ─────────────────────────────────────────────────────────
     /** 1 = App Open, 2 = Interstitial, 0 = No ad */
@@ -61,6 +63,7 @@ object GlobalVariables {
 
     // ─── Misc ─────────────────────────────────────────────────────────────────
     var forceUpdateVersionCode: Int = 5
-    var interDialogueTimerMs: Long = 5_000L     // Loading dialog duration before showing interstitial
+    var interDialogueTimerMs: Long =
+        5_000L     // Loading dialog duration before showing interstitial
     var privacyPolicyLink: String = "https://appyeditors.blogspot.com/p/privacy-policy.html"
 }

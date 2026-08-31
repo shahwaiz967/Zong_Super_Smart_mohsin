@@ -40,7 +40,7 @@ class BalanceCheckActivity : AppCompatActivity() {
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = if (GlobalVariables.bannerAdType == 1) 5 else  3,
+                adType = if (GlobalVariables.bannerAdType == 1) 3 else  5,
                 bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
             )
         }
