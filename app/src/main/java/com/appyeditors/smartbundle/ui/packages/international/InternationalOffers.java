@@ -8,6 +8,8 @@ import android.widget.ImageView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
+import com.appyeditors.smartbundle.ads.AdManager;
+import com.appyeditors.smartbundle.ads.config.GlobalVariables;
 import com.google.android.material.tabs.TabLayout;
 import com.appyeditors.smartbundle.R;
 
@@ -37,6 +39,15 @@ public class InternationalOffers extends AppCompatActivity {
         pagerViewAdapter.AddFragment(new China(), "China");
         viewPager.setAdapter(pagerViewAdapter);
         tabs.setupWithViewPager(viewPager);
+        AdManager.INSTANCE.displayBannerAd(
+               this,
+                findViewById(R.id.adNative),
+                findViewById(R.id.nativeAd),
+              findViewById(R.id.adNativeText),
+             3,
+                GlobalVariables.INSTANCE.getCollapsibleBannerId(),
+                 ""
+        );
     }
 
     @SuppressLint("MissingSuperCall")

@@ -51,8 +51,8 @@ class MainActivity : BaseActivity() {
             binding.adNative,
             binding.nativeAd,
             binding.adNativeText,
-            GlobalVariables.balanceBannerType, // collapsible bottom banner
-            "", ""
+            3, // collapsible bottom banner
+            GlobalVariables.collapsibleBannerId, ""
         )
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)

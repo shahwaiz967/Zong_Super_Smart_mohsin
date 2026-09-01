@@ -25,14 +25,14 @@ class AllInOneActivity : BaseActivity() {
     private var adCounter = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         binding = ActivityAllMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+          insets
         }
 
         if (GlobalVariables.bannerAdType.isAdAvailable)
@@ -63,7 +63,7 @@ class AllInOneActivity : BaseActivity() {
         binding.tabs.setupWithViewPager(binding.viewPager)
         binding.tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(p0: TabLayout.Tab?) {
-                if (adCounter % 3 == 0) {
+                if (adCounter % 4 == 0) {
                     InterstitialManager.show(
                         activity = this@AllInOneActivity,
                         adUnitId = GlobalVariables.interstitialId,

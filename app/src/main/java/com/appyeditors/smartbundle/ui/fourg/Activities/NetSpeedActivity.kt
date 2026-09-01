@@ -9,16 +9,20 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
+import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 import com.appyeditors.smartbundle.databinding.ActivityNetSpeedBinding
 import com.appyeditors.smartbundle.ui.fourg.BaseActivity
 import com.appyeditors.smartbundle.ui.fourg.utils.GetSpeedTestHostsHandler
 import com.appyeditors.smartbundle.ui.fourg.utils.HttpDownloadTest
 import com.appyeditors.smartbundle.ui.fourg.utils.HttpUploadTest
+import com.appyeditors.smartbundle.ui.fourg.utils.newScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -55,7 +59,7 @@ class NetSpeedActivity : BaseActivity(), EasyPermissions.PermissionCallbacks {
         displayBannerAd(
             this, binding.adBanner,
             binding.bannerAd,
-            binding.adNativeText, 1, "", ""
+            binding.adNativeText, 3, "", ""
         )
 
         handler = Handler(Looper.getMainLooper())
@@ -73,85 +77,21 @@ class NetSpeedActivity : BaseActivity(), EasyPermissions.PermissionCallbacks {
 
         startButton.setOnClickListener {
             if (startButton.text == getString(R.string.start) || startButton.text == getString(R.string.restart_test)) {
-                isStoped = false
-                startButton.isEnabled = false
-                startButton.text = getString(R.string.stop)
-                binding.incomingTv.text = "0.00 Mbps"
-                binding.outgoingTv.text = "0.00 Mbps"
-                binding.pointerSpeedometer.speedTo(0f)
-
-                getSpeedTestHostsHandler = GetSpeedTestHostsHandler()
-                getSpeedTestHostsHandler?.start()
-
-                Thread {
-                    var timeCount = 60 // 6 seconds wait for host resolution
-                    while (getSpeedTestHostsHandler != null && !getSpeedTestHostsHandler!!.isFinished) {
-                        timeCount--
-                        try {
-                            Thread.sleep(100)
-                        } catch (e: InterruptedException) {
-                            break
-                        }
+                RewardedAdManager.show(
+                    activity = this,
+                    adUnitId = GlobalVariables.rewardedId,
+                    remoteFlag = GlobalVariables.rewardedIn4G,
+                    onRewarded = {
+                        startNow()
+                    },
+                    onSkipped = {
+                        AlertDialog.Builder(this)
+                            .setTitle("Unlock Failed")
+                            .setMessage("You must watch the full ad to unlock this premium content.")
+                            .setPositiveButton("OK", null)
+                            .show()
                     }
-
-                    if (isStoped) return@Thread
-
-                    var testAddr = "https://speed.cloudflare.com/"
-                    getSpeedTestHostsHandler?.let {
-                        if (it.mapKey.isNotEmpty()) {
-                            testAddr = it.mapKey[0] ?: "https://speed.cloudflare.com/"
-                        }
-                    }
-
-                    // 1. Download Test
-                    downloadTest = HttpDownloadTest(testAddr)
-                    downloadTest?.start()
-
-                    while (downloadTest != null && !downloadTest!!.isFinished && !isStoped) {
-                        val rate = downloadTest!!.instantDownloadRate
-                        runOnUiThread {
-                            binding.incomingTv.text = "${dec.format(rate)} Mbps"
-                            binding.pointerSpeedometer.speedTo(rate.toFloat().coerceIn(0f, 100f))
-                        }
-                        try { Thread.sleep(100) } catch (e: InterruptedException) { break }
-                    }
-
-                    if (downloadTest != null && !isStoped) {
-                        val finalRate = downloadTest!!.finalDownloadRate
-                        runOnUiThread {
-                            binding.incomingTv.text = "${dec.format(finalRate)} Mbps"
-                        }
-                    }
-
-                    if (isStoped) return@Thread
-
-                    // 2. Upload Test
-                    uploadTest = HttpUploadTest(testAddr)
-                    uploadTest?.start()
-
-                    while (uploadTest != null && !uploadTest!!.isFinished && !isStoped) {
-                        val rate = uploadTest!!.instantUploadRate
-                        runOnUiThread {
-                            binding.outgoingTv.text = "${dec.format(rate)} Mbps"
-                            binding.pointerSpeedometer.speedTo(rate.toFloat().coerceIn(0f, 100f))
-                        }
-                        try { Thread.sleep(100) } catch (e: InterruptedException) { break }
-                    }
-
-                    if (uploadTest != null && !isStoped) {
-                        val finalUploadRate = uploadTest!!.finalUploadRate
-                        runOnUiThread {
-                            binding.outgoingTv.text = "${dec.format(finalUploadRate)} Mbps"
-                        }
-                    }
-
-                    // Finish Test
-                    runOnUiThread {
-                        binding.pointerSpeedometer.speedTo(0f)
-                        startButton.isEnabled = true
-                        startButton.text = getString(R.string.restart_test)
-                    }
-                }.start()
+                )
             } else {
                 isStoped = true
                 downloadTest?.interrupt()
@@ -163,6 +103,87 @@ class NetSpeedActivity : BaseActivity(), EasyPermissions.PermissionCallbacks {
         }
     }
 
+    private fun startNow(){
+        isStoped = false
+        startButton.isEnabled = false
+        startButton.text = getString(R.string.stop)
+        binding.incomingTv.text = "0.00 Mbps"
+        binding.outgoingTv.text = "0.00 Mbps"
+        binding.pointerSpeedometer.speedTo(0f)
+
+        getSpeedTestHostsHandler = GetSpeedTestHostsHandler()
+        getSpeedTestHostsHandler?.start()
+
+        Thread {
+            var timeCount = 60 // 6 seconds wait for host resolution
+            while (getSpeedTestHostsHandler != null && !getSpeedTestHostsHandler!!.isFinished) {
+                timeCount--
+                try {
+                    Thread.sleep(100)
+                } catch (e: InterruptedException) {
+                    break
+                }
+            }
+
+            if (isStoped) return@Thread
+
+            var testAddr = "https://speed.cloudflare.com/"
+            getSpeedTestHostsHandler?.let {
+                if (it.mapKey.isNotEmpty()) {
+                    testAddr = it.mapKey[0] ?: "https://speed.cloudflare.com/"
+                }
+            }
+
+            // 1. Download Test
+            downloadTest = HttpDownloadTest(testAddr)
+            downloadTest?.start()
+
+            while (downloadTest != null && !downloadTest!!.isFinished && !isStoped) {
+                val rate = downloadTest!!.instantDownloadRate
+                runOnUiThread {
+                    binding.incomingTv.text = "${dec.format(rate)} Mbps"
+                    binding.pointerSpeedometer.speedTo(rate.toFloat().coerceIn(0f, 100f))
+                }
+                try { Thread.sleep(100) } catch (e: InterruptedException) { break }
+            }
+
+            if (downloadTest != null && !isStoped) {
+                val finalRate = downloadTest!!.finalDownloadRate
+                runOnUiThread {
+                    binding.incomingTv.text = "${dec.format(finalRate)} Mbps"
+                }
+            }
+
+            if (isStoped) return@Thread
+
+            // 2. Upload Test
+            uploadTest = HttpUploadTest(testAddr)
+            uploadTest?.start()
+
+            while (uploadTest != null && !uploadTest!!.isFinished && !isStoped) {
+                val rate = uploadTest!!.instantUploadRate
+                runOnUiThread {
+                    binding.outgoingTv.text = "${dec.format(rate)} Mbps"
+                    binding.pointerSpeedometer.speedTo(rate.toFloat().coerceIn(0f, 100f))
+                }
+                try { Thread.sleep(100) } catch (e: InterruptedException) { break }
+            }
+
+            if (uploadTest != null && !isStoped) {
+                val finalUploadRate = uploadTest!!.finalUploadRate
+                runOnUiThread {
+                    binding.outgoingTv.text = "${dec.format(finalUploadRate)} Mbps"
+                }
+            }
+
+            // Finish Test
+            runOnUiThread {
+                binding.pointerSpeedometer.speedTo(0f)
+                startButton.isEnabled = true
+                startButton.text = getString(R.string.restart_test)
+            }
+        }.start()
+    }
     override fun onDestroy() {
         super.onDestroy()
         isStoped = true

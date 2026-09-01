@@ -6,6 +6,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
@@ -171,59 +172,40 @@ class HomeActivity : BaseActivity() {
         binding.mbCheckBtn.setOnClickListener { handleClick(CheckMbActivity::class.java) }
         binding.advanceCheckBtn.setOnClickListener { handleClick(AdvanceBalanceActivity::class.java) }
         binding.balancedCheckBtn.setOnClickListener { handleClick(BalanceCheckActivity::class.java) }
+
+        onBackPressedDispatcher.addCallback(this,object : OnBackPressedCallback(true){
+            override fun handleOnBackPressed() {
+                exitApp()
+            }
+
+        })
     }
 
     // ================================================================
     // ✔ SINGLE CLICK HANDLER FOR ALL AD BUTTONS (WITH CENTRALIZED ADS)
     // ================================================================
     private fun handleClick(target: Class<*>) {
-        if (target == NetSpeedActivity::class.java) {
-            RewardedAdManager.show(
+        clickCount++
+        prefs.edit { putInt(CLICK_COUNT_KEY, clickCount) }
+
+        val intent = Intent(this@HomeActivity, target)
+
+        if (clickCount % 2 == 0) {
+            InterstitialManager.show(
                 activity = this,
-                adUnitId = GlobalVariables.rewardedId,
-                remoteFlag = GlobalVariables.rewardedIn4G,
-                onRewarded = {
-                    startActivity(intent)
-                },
-                onSkipped = {
-                    AlertDialog.Builder(this)
-                        .setTitle(getString(R.string.unlock_failed))
-                        .setMessage(getString(R.string.unlock_failed_message))
-                        .setPositiveButton(getString(R.string.ok), null)
-                        .show()
-                }
-            )
-
-        } else {
-            clickCount++
-            prefs.edit { putInt(CLICK_COUNT_KEY, clickCount) }
-
-            val intent = Intent(this@HomeActivity, target)
-
-            if (clickCount % 2 == 0) {
-                InterstitialManager.show(
-                    activity = this,
-                    adUnitId = GlobalVariables.interstitialId,
-                    remoteFlag = 1 // enabled
-                ) {
-                    startActivity(intent)
-                }
-            } else {
+                adUnitId = GlobalVariables.interstitialId,
+                remoteFlag = 1 // enabled
+            ) {
                 startActivity(intent)
             }
-        }
-
-    }
-
-    @SuppressLint("GestureBackNavigation")
-    override fun onBackPressed() {
-        if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            binding.drawerLayout.closeDrawer(GravityCompat.START)
         } else {
-            super.onBackPressed()
-            exitApp()
+            startActivity(intent)
         }
+
+
     }
+
+
 
     private fun exitApp() {
         if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
@@ -234,7 +216,13 @@ class HomeActivity : BaseActivity() {
                 .setView(dialogView)
                 .setCancelable(true)
                 .create()
-
+            AdManager.displayBannerAd(
+                context = this, adLayout = dialogView.findViewById(R.id.adBanner),
+                parentLayout = dialogView.findViewById(R.id.ad_container),
+                loadingText = dialogView.findViewById(R.id.adNativeText), adType = 4,
+                bannerId = "",
+                nativeId = GlobalVariables.nativeId
+            )
             dialogView.findViewById<android.view.View>(R.id.btnCancel)?.setOnClickListener {
                 dialog.dismiss()
             }

@@ -286,7 +286,7 @@
                     android:id="@+id/ad_containerCenter"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="@dimen/_5sdp"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:visibility="gone">
 
                     <TextView
@@ -302,15 +302,14 @@
                     <FrameLayout
                         android:id="@+id/adBannerCenter"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                  />
+                        android:layout_height="wrap_content" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
                 <!-- ===== Banner 1: Internet Speed Test ===== -->
                 <LinearLayout
                     android:id="@+id/btnInternetSpeedTest"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="@dimen/_5sdp"
                     android:background="@drawable/bg_pill_grey"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -696,8 +695,17 @@
                         <FrameLayout
                             android:layout_width="58dp"
                             android:layout_height="58dp"
-                            android:background="@drawable/ic_starburst_pink">
+                           >
 
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_circle_outline" />
+<ImageView
+    android:layout_width="match_parent"
+    android:src="@drawable/ic_starburst_pink"
+    android:layout_margin="2dp"
+    android:layout_height="match_parent"/>
                             <TextView
                                 android:id="@+id/freeMbImg"
                                 android:layout_width="wrap_content"

@@ -43,7 +43,7 @@ class AdvanceBalanceActivity : BaseActivity() {
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = if (GlobalVariables.bannerAdType == 1) 3 else 5,
+                adType =5,
                 bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
             )
 

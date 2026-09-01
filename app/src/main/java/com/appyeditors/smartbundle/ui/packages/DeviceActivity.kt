@@ -43,7 +43,7 @@ class DeviceActivity : BaseActivity() {
             binding.adNative,
             binding.nativeAd,
             binding.adNativeText,
-            GlobalVariables.balanceBannerType,
+            3,
             "", ""
         )
 
