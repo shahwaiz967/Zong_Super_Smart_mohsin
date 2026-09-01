@@ -98,10 +98,14 @@
             </LinearLayout>
 
         </LinearLayout>
-
+<FrameLayout
+    android:layout_width="0dp"
+    android:layout_weight="1"
+    android:layout_height="0dp"/>
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/ad_container"
             android:visibility="gone"
+            android:layout_marginHorizontal="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
