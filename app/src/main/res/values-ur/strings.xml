@@ -1,0 +1,150 @@
+<resources>
+    <string name="app_name">زونگ پیکجز</string>
+    <string name="navigation_drawer_open">مینو کھولیں</string>
+    <string name="navigation_drawer_close">مینو بند کریں</string>
+
+    <!-- Feedback -->
+    <string name="feedback">رائے</string>
+    <string name="button_feedback">رائے بھیجیں</string>
+    <string name="title_send_feedback">رائے بھیجیں</string>
+    <string name="mail_feedback_email">appyeditors@gmail.com</string>
+    <string name="mail_feedback_subject">رائے</string>
+    <string name="mail_feedback_message">آپ اس ایپ کے بارے میں کیا سوچتے ہیں؟</string>
+
+    <!-- Common Actions -->
+    <string name="get_started">شروع کریں</string>
+    <string name="next">اگلا</string>
+    <string name="skip">چھوڑیں</string>
+    <string name="start">شروع</string>
+    <string name="stop">رکیں</string>
+    <string name="apply">لاگو کریں</string>
+    <string name="cancel">منسوخ</string>
+    <string name="exit">باہر نکلیں</string>
+    <string name="ok">ٹھیک ہے</string>
+    <string name="update">اپ ڈیٹ</string>
+    <string name="share_via">شیئر کریں</string>
+
+    <!-- Home Screen — Category Icons -->
+    <string name="category_call">کال</string>
+    <string name="category_sms">پیغام</string>
+    <string name="category_internet">انٹرنیٹ</string>
+    <string name="category_city">شہر</string>
+    <string name="category_global">عالمی</string>
+    <string name="category_device">ڈیوائس</string>
+
+    <!-- Home Screen — Banners -->
+    <string name="internet_speed_test">انٹرنیٹ سپیڈ ٹیسٹ</string>
+    <string name="important_sim_codes">اہم SIM کوڈز</string>
+
+    <!-- Home Screen — Promo Cards -->
+    <string name="enjoy_4g">4G سے لطف اٹھائیں</string>
+    <string name="promo_mobile">موبائل</string>
+    <string name="secret_codes">خفیہ کوڈز</string>
+
+    <!-- Home Screen — Utility Icons -->
+    <string name="advance_balance">ایڈوانس بیلنس</string>
+    <string name="balance_check">بیلنس چیک</string>
+    <string name="mb_check">MB چیک</string>
+    <string name="emergency_numbers">ہنگامی نمبرز</string>
+    <string name="zong_save_balance">زونگ سیو بیلنس</string>
+    <string name="free_mb">مفت MB</string>
+    <string name="free_label">مفت</string>
+
+    <!-- Advertisement -->
+    <string name="advertisement">اشتہار</string>
+    <string name="ad_banner">اشتہاری بینر</string>
+    <string name="loading_ad">اشتہار لوڈ ہو رہا ہے</string>
+
+    <!-- Settings Screen -->
+    <string name="settings">ترتیبات</string>
+    <string name="app_preferences">ایپ ترجیحات</string>
+    <string name="app_language">ایپ کی زبان</string>
+    <string name="select_preferred_language">اپنی پسندیدہ زبان منتخب کریں</string>
+    <string name="dark_mode">ڈارک موڈ</string>
+    <string name="switch_app_theme">ایپ تھیم تبدیل کریں</string>
+    <string name="remove_ad">اشتہارات ہٹائیں</string>
+    <string name="enjoy_ad_free">بغیر اشتہار کا تجربہ لیں</string>
+    <string name="pro_badge">پرو</string>
+    <string name="how_to_use">استعمال کا طریقہ</string>
+    <string name="app_guide_tips">ایپ گائیڈ اور ٹپس</string>
+    <string name="legal">قانونی</string>
+    <string name="privacy_policy">رازداری پالیسی</string>
+    <string name="read_privacy_terms">ہماری رازداری کی شرائط پڑھیں</string>
+    <string name="connect_with_us">ہم سے رابطہ کریں</string>
+    <string name="share">شیئر کریں</string>
+    <string name="share_app_with_friends">دوستوں کے ساتھ ایپ شیئر کریں</string>
+    <string name="rate_us">ہمیں ریٹ کریں</string>
+    <string name="give_5_stars">Play Store پر 5 ستارے دیں</string>
+    <string name="app_version">زونگ سمارٹ بنڈل v1.0</string>
+
+    <!-- Language Screen -->
+    <string name="select_the_language">زبان منتخب کریں</string>
+    <string name="lang_english">انگریزی</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_arabic">عربی</string>
+
+    <!-- 4G / LTE Home -->
+    <string name="four_g_lte_setting">4G LTE ترتیب</string>
+    <string name="four_g_lte_only">صرف 4G LTE</string>
+    <string name="signal_strength_of_sim">SIM کی سگنل\nطاقت</string>
+    <string name="speed_test">سپیڈ ٹیسٹ</string>
+    <string name="data_uses">ڈیٹا استعمال</string>
+    <string name="sim_info">SIM معلومات</string>
+    <string name="how_to_use_question">استعمال کیسے کریں؟</string>
+
+    <!-- Signal Strength Screen -->
+    <string name="signal_strength_title">SIM کی سگنل طاقت</string>
+
+    <!-- Get Started / Onboarding Screen -->
+    <string name="subscriptions">سبسکرپشنز</string>
+    <string name="tab_hourly">فی گھنٹہ</string>
+    <string name="tab_daily">روزانہ</string>
+    <string name="tab_weekly">ہفتہ وار</string>
+    <string name="tab_monthly">ماہانہ</string>
+    <string name="banner_daily_weekly_monthly">روزانہ، ہفتہ وار، ماہانہ</string>
+    <string name="get_started_subtitle">آپ آسانی سے روزانہ، ہفتہ وار\nاور ماہانہ آفرز سبسکرائب کر سکتے ہیں</string>
+
+    <!-- Boarding / How To Use Screen -->
+    <string name="how_to_use_title">استعمال کیسے کریں؟</string>
+
+    <!-- Exit Dialog -->
+    <string name="exit_confirmation">کیا آپ واقعی باہر نکلنا چاہتے ہیں؟</string>
+
+    <!-- Splash / Alert Dialogs -->
+    <string name="update_required">اپ ڈیٹ ضروری ہے</string>
+    <string name="update_message">جاری رکھنے کے لیے ایپ کو اپ ڈیٹ کریں۔</string>
+    <string name="unlock_failed">انلاک ناکام</string>
+    <string name="unlock_failed_message">اس پریمیم مواد کو انلاک کرنے کے لیے پورا اشتہار دیکھنا ضروری ہے۔</string>
+    <string name="ad_free_coming_soon">بغیر اشتہار والا ورژن جلد آ رہا ہے!</string>
+    <string name="feedback_email_toast">رائے کے لیے ای میل بھیجیں!</string>
+    <string name="share_subject">یہ ایپ دیکھیں!</string>
+    <string name="share_text">یہ شاندار ایپ ڈاؤن لوڈ کریں:\nhttps://play.google.com/store/apps/details?id=%s</string>
+
+    <!-- Data Usage -->
+    <string name="mobile">موبائل</string>
+    <string name="wifi">وائی فائی</string>
+    <string name="last_30_days">آخری 30 دن</string>
+    <string name="incoming">آنے والا</string>
+    <string name="upload">اپ لوڈ</string>
+
+    <!-- Speed / Sim Info -->
+    <string name="letSetting">LTE ترتیب</string>
+    <string name="speedTestH">سپیڈ ٹیسٹ</string>
+    <string name="restart_test">ٹیسٹ دوبارہ شروع کریں</string>
+    <string name="mbps">%s Mbps</string>
+    <string name="speedTest">سپیڈ ٹیسٹ</string>
+    <string name="connecting">کنیکٹ ہو رہا ہے</string>
+    <string name="ip">IP</string>
+    <string name="mac_address">MAC ایڈریس</string>
+
+    <!-- SIM Info -->
+    <string name="sim1Sg">SIM 1</string>
+    <string name="sim2Sg">SIM 2</string>
+    <string name="siminfo">SIM معلومات</string>
+    <string name="simOne">SIM 1 معلومات</string>
+    <string name="sim2">SIM 2 معلومات</string>
+    <string name="carrierName">نیٹ ورک نام:</string>
+    <string name="countryCOde">ملکی کوڈ:</string>
+    <string name="displayName">ڈسپلے نام:</string>
+    <string name="mnc">MNC:</string>
+</resources>

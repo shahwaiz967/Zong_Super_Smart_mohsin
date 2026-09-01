@@ -1,0 +1,150 @@
+<resources>
+    <string name="app_name">حزم زونج</string>
+    <string name="navigation_drawer_open">فتح القائمة</string>
+    <string name="navigation_drawer_close">إغلاق القائمة</string>
+
+    <!-- Feedback -->
+    <string name="feedback">تعليق</string>
+    <string name="button_feedback">إرسال تعليق</string>
+    <string name="title_send_feedback">إرسال تعليق</string>
+    <string name="mail_feedback_email">appyeditors@gmail.com</string>
+    <string name="mail_feedback_subject">تعليق</string>
+    <string name="mail_feedback_message">ما رأيك في هذا التطبيق؟</string>
+
+    <!-- Common Actions -->
+    <string name="get_started">البدء</string>
+    <string name="next">التالي</string>
+    <string name="skip">تخطي</string>
+    <string name="start">ابدأ</string>
+    <string name="stop">إيقاف</string>
+    <string name="apply">تطبيق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="exit">خروج</string>
+    <string name="ok">موافق</string>
+    <string name="update">تحديث</string>
+    <string name="share_via">مشاركة عبر</string>
+
+    <!-- Home Screen — Category Icons -->
+    <string name="category_call">اتصال</string>
+    <string name="category_sms">رسالة</string>
+    <string name="category_internet">إنترنت</string>
+    <string name="category_city">مدينة</string>
+    <string name="category_global">عالمي</string>
+    <string name="category_device">جهاز</string>
+
+    <!-- Home Screen — Banners -->
+    <string name="internet_speed_test">اختبار سرعة الإنترنت</string>
+    <string name="important_sim_codes">رموز SIM المهمة</string>
+
+    <!-- Home Screen — Promo Cards -->
+    <string name="enjoy_4g">استمتع بـ 4G</string>
+    <string name="promo_mobile">موبايل</string>
+    <string name="secret_codes">الرموز السرية</string>
+
+    <!-- Home Screen — Utility Icons -->
+    <string name="advance_balance">رصيد مسبق</string>
+    <string name="balance_check">فحص الرصيد</string>
+    <string name="mb_check">فحص MB</string>
+    <string name="emergency_numbers">أرقام الطوارئ</string>
+    <string name="zong_save_balance">رصيد زونج المحفوظ</string>
+    <string name="free_mb">ميجابايت مجاني</string>
+    <string name="free_label">مجاني</string>
+
+    <!-- Advertisement -->
+    <string name="advertisement">إعلان</string>
+    <string name="ad_banner">لافتة إعلانية</string>
+    <string name="loading_ad">تحميل الإعلان</string>
+
+    <!-- Settings Screen -->
+    <string name="settings">الإعدادات</string>
+    <string name="app_preferences">تفضيلات التطبيق</string>
+    <string name="app_language">لغة التطبيق</string>
+    <string name="select_preferred_language">اختر لغتك المفضلة</string>
+    <string name="dark_mode">الوضع الداكن</string>
+    <string name="switch_app_theme">تبديل سمة التطبيق</string>
+    <string name="remove_ad">إزالة الإعلانات</string>
+    <string name="enjoy_ad_free">استمتع بتجربة خالية من الإعلانات</string>
+    <string name="pro_badge">محترف</string>
+    <string name="how_to_use">طريقة الاستخدام</string>
+    <string name="app_guide_tips">دليل التطبيق والنصائح</string>
+    <string name="legal">قانوني</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="read_privacy_terms">اقرأ شروط الخصوصية</string>
+    <string name="connect_with_us">تواصل معنا</string>
+    <string name="share">مشاركة</string>
+    <string name="share_app_with_friends">شارك التطبيق مع الأصدقاء</string>
+    <string name="rate_us">قيّمنا</string>
+    <string name="give_5_stars">أعطنا 5 نجوم على متجر Play</string>
+    <string name="app_version">زونج سمارت بندل v1.0</string>
+
+    <!-- Language Screen -->
+    <string name="select_the_language">اختر اللغة</string>
+    <string name="lang_english">الإنجليزية</string>
+    <string name="lang_urdu">الأردية</string>
+    <string name="lang_arabic">العربية</string>
+
+    <!-- 4G / LTE Home -->
+    <string name="four_g_lte_setting">إعداد 4G LTE</string>
+    <string name="four_g_lte_only">4G LTE فقط</string>
+    <string name="signal_strength_of_sim">قوة الإشارة\nلبطاقة SIM</string>
+    <string name="speed_test">اختبار السرعة</string>
+    <string name="data_uses">استهلاك البيانات</string>
+    <string name="sim_info">معلومات SIM</string>
+    <string name="how_to_use_question">كيفية الاستخدام؟</string>
+
+    <!-- Signal Strength Screen -->
+    <string name="signal_strength_title">قوة إشارة بطاقة SIM</string>
+
+    <!-- Get Started / Onboarding Screen -->
+    <string name="subscriptions">الاشتراكات</string>
+    <string name="tab_hourly">بالساعة</string>
+    <string name="tab_daily">يومي</string>
+    <string name="tab_weekly">أسبوعي</string>
+    <string name="tab_monthly">شهري</string>
+    <string name="banner_daily_weekly_monthly">يومي، أسبوعي، شهري</string>
+    <string name="get_started_subtitle">يمكنك بسهولة الاشتراك في\nالعروض اليومية والأسبوعية والشهرية</string>
+
+    <!-- Boarding / How To Use Screen -->
+    <string name="how_to_use_title">كيفية الاستخدام؟</string>
+
+    <!-- Exit Dialog -->
+    <string name="exit_confirmation">هل أنت متأكد أنك تريد الخروج؟</string>
+
+    <!-- Splash / Alert Dialogs -->
+    <string name="update_required">تحديث مطلوب</string>
+    <string name="update_message">يرجى تحديث التطبيق للمتابعة.</string>
+    <string name="unlock_failed">فشل فتح القفل</string>
+    <string name="unlock_failed_message">يجب مشاهدة الإعلان كاملاً لفتح هذا المحتوى المميز.</string>
+    <string name="ad_free_coming_soon">نسخة بدون إعلانات قريباً!</string>
+    <string name="feedback_email_toast">يرجى إرسال بريد إلكتروني للتعليق!</string>
+    <string name="share_subject">تحقق من هذا التطبيق!</string>
+    <string name="share_text">حمّل هذا التطبيق الرائع:\nhttps://play.google.com/store/apps/details?id=%s</string>
+
+    <!-- Data Usage -->
+    <string name="mobile">موبايل</string>
+    <string name="wifi">واي فاي</string>
+    <string name="last_30_days">آخر 30 يومًا</string>
+    <string name="incoming">الوارد</string>
+    <string name="upload">الرفع</string>
+
+    <!-- Speed / Sim Info -->
+    <string name="letSetting">إعداد LTE</string>
+    <string name="speedTestH">اختبار السرعة</string>
+    <string name="restart_test">إعادة الاختبار</string>
+    <string name="mbps">%s ميجابت/ث</string>
+    <string name="speedTest">اختبار السرعة</string>
+    <string name="connecting">جاري الاتصال</string>
+    <string name="ip">IP</string>
+    <string name="mac_address">عنوان MAC</string>
+
+    <!-- SIM Info -->
+    <string name="sim1Sg">SIM 1</string>
+    <string name="sim2Sg">SIM 2</string>
+    <string name="siminfo">معلومات SIM</string>
+    <string name="simOne">معلومات SIM 1</string>
+    <string name="sim2">معلومات SIM 2</string>
+    <string name="carrierName">اسم المشغل:</string>
+    <string name="countryCOde">رمز الدولة:</string>
+    <string name="displayName">الاسم المعروض:</string>
+    <string name="mnc">MNC:</string>
+</resources>
