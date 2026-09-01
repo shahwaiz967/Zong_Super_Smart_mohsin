@@ -1,12 +1,12 @@
-package com.appyeditors.smartbundle.ui.devicecodes.ui.device
+﻿package com.appyeditors.smartbundle.ui.devicecodes.ui.device
 
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -16,7 +16,7 @@ import com.appyeditors.smartbundle.databinding.ActivityDeviceInfoBinding
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ui.devicecodes.model.DeviceItem
 
-class DeviceInfoActivity : AppCompatActivity() {
+class DeviceInfoActivity : BaseActivity() {
 
     private lateinit var binding: ActivityDeviceInfoBinding
     private lateinit var adapter: DeviceInfoAdapter
@@ -24,7 +24,7 @@ class DeviceInfoActivity : AppCompatActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        this.enableEdgeToEdge()
+        this.
         binding = ActivityDeviceInfoBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

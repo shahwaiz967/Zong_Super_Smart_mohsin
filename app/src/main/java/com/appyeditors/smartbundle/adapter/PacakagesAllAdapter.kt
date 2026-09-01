@@ -19,7 +19,8 @@ import com.appyeditors.smartbundle.model.Package
 
 class PacakagesAllAdapter(
     private val context: Context,
-    private var productList: ArrayList<Package>
+    private var productList: ArrayList<Package>,
+    private val shouldShowNative: Boolean = false
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
 
     private val productListFull: ArrayList<Package> = ArrayList(productList)
@@ -42,8 +43,7 @@ class PacakagesAllAdapter(
     // ── Adapter Methods ───────────────────────────────────────────────────────
 
     override fun getItemViewType(position: Int): Int {
-        if (GlobalVariables.showAds && GlobalVariables.nativeInPackageLists == 1 && productList.isNotEmpty()) {
-            // Show ad after every AD_INTERVAL items: e.g. indices 3, 7, 11...
+        if (GlobalVariables.showAds && (GlobalVariables.nativeInPackageLists == 1 || shouldShowNative) && productList.isNotEmpty()) {
             if (position > 0 && (position + 1) % (AD_INTERVAL + 1) == 0) {
                 return VIEW_TYPE_AD
             }

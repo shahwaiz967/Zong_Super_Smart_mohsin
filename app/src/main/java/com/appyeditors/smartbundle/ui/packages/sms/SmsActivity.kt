@@ -1,9 +1,9 @@
-package com.appyeditors.smartbundle.ui.packages.sms
+﻿package com.appyeditors.smartbundle.ui.packages.sms
 
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
@@ -13,7 +13,7 @@ import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityAllMainBinding
 import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
-class SmsActivity : AppCompatActivity() {
+class SmsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAllMainBinding
     private lateinit var pagerViewAdapter: SmsPagerViewAdapter
@@ -21,7 +21,7 @@ class SmsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityAllMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

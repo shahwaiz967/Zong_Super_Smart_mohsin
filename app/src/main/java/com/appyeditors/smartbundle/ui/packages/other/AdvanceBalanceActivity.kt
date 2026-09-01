@@ -1,12 +1,12 @@
-package com.appyeditors.smartbundle.ui.packages.other
+﻿package com.appyeditors.smartbundle.ui.packages.other
 
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -19,14 +19,14 @@ import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
 import com.appyeditors.smartbundle.model.Package1
 import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
-class AdvanceBalanceActivity : AppCompatActivity() {
+class AdvanceBalanceActivity : BaseActivity() {
     private lateinit var binding: ActivityOtherBinding
     private lateinit var adapter: PacakagesOtherAdapter
     private var productList = ArrayList<Package1>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityOtherBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

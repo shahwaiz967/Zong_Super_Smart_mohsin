@@ -29,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Subscriptions"
+                android:text="@string/subscriptions"
                 android:textColor="#1A1A1A"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -126,7 +126,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
-                                android:text="HOURLY"
+                                android:text="@string/tab_hourly"
                                 android:textColor="#444444"
                                 android:textSize="9sp"
                                 android:textStyle="bold" />
@@ -136,7 +136,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
-                                android:text="DAILY"
+                                android:text="@string/tab_daily"
                                 android:textColor="#444444"
                                 android:textSize="9sp"
                                 android:textStyle="bold" />
@@ -151,7 +151,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="WEEKLY"
+                                    android:text="@string/tab_weekly"
                                     android:textColor="#000000"
                                     android:textSize="9sp"
                                     android:textStyle="bold" />
@@ -168,7 +168,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="center"
-                                android:text="MONTHLY"
+                                android:text="@string/tab_monthly"
                                 android:textColor="#444444"
                                 android:textSize="9sp"
                                 android:textStyle="bold" />
@@ -374,7 +374,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Daily,Weekly,Monthly"
+                        android:text="@string/banner_daily_weekly_monthly"
                         android:textColor="@color/white"
                         android:textSize="22sp"
                         android:textStyle="bold" />
@@ -389,7 +389,7 @@
                 android:layout_marginTop="28dp"
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
-                android:text="You Can Easily Subscribe\nDaily,Weekly,Monthly\nOffers"
+                android:text="@string/get_started_subtitle"
                 android:textColor="#333333"
                 android:textSize="19sp"
                 android:textStyle="normal" />
@@ -403,7 +403,7 @@
                 android:background="@drawable/bg_pill_pink"
                 android:elevation="2dp"
                 android:gravity="center"
-                android:text="Start"
+                android:text="@string/start"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="20sp"

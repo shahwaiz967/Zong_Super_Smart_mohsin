@@ -5,10 +5,14 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
@@ -21,10 +25,14 @@ import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
+import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 import com.google.android.material.navigation.NavigationView
 import com.appyeditors.smartbundle.databinding.ActivityHomeBinding
 import com.appyeditors.smartbundle.ui.devicecodes.ui.onboarding.OnBoardingScreenActivity
 import com.appyeditors.smartbundle.ui.fourg.Activities.MainActivity
+import com.appyeditors.smartbundle.ui.fourg.Activities.NetSpeedActivity
+import com.appyeditors.smartbundle.ui.fourg.Activities.SpeedTestActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.newScreen
 import com.appyeditors.smartbundle.ui.packages.CityActivity
 import com.appyeditors.smartbundle.ui.packages.DeviceActivity
 import com.appyeditors.smartbundle.ui.packages.ImportantSimCodeActivity
@@ -36,7 +44,7 @@ import com.appyeditors.smartbundle.ui.packages.other.BalanceCheckActivity
 import com.appyeditors.smartbundle.ui.packages.other.CheckMbActivity
 import com.appyeditors.smartbundle.ui.packages.sms.SmsActivity
 
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : BaseActivity() {
 
     private lateinit var binding: ActivityHomeBinding
     private lateinit var prefs: SharedPreferences
@@ -47,7 +55,7 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -67,6 +75,13 @@ class HomeActivity : AppCompatActivity() {
             loadingText = findViewById(R.id.adNativeText), adType = 3,
             bannerId = GlobalVariables.collapsibleBannerId,
             nativeId = ""
+        )
+        AdManager.displayBannerAd(
+            context = this, adLayout = findViewById(R.id.adBannerCenter),
+            parentLayout = findViewById(R.id.ad_containerCenter),
+            loadingText = findViewById(R.id.adNativeTextCenter), adType = 4,
+            bannerId = "",
+            nativeId = GlobalVariables.nativeId
         )
 
         // ---- SharedPrefs ----
@@ -88,7 +103,7 @@ class HomeActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_remove_ad -> {
-                    Toast.makeText(this, "Ad-Free version coming soon!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.ad_free_coming_soon), Toast.LENGTH_SHORT).show()
                 }
 
                 R.id.nav_how_to_use -> {
@@ -175,24 +190,42 @@ class HomeActivity : AppCompatActivity() {
     // ✔ SINGLE CLICK HANDLER FOR ALL AD BUTTONS (WITH CENTRALIZED ADS)
     // ================================================================
     private fun handleClick(target: Class<*>) {
-        clickCount++
-        prefs.edit { putInt(CLICK_COUNT_KEY, clickCount) }
-
-        val intent = Intent(this@HomeActivity, target)
-
-        // Show Ad on EVEN clicks, Open Activity on ODD
-        if (clickCount % 2 == 0) {
-            InterstitialManager.show(
+        if (target == NetSpeedActivity::class.java) {
+            RewardedAdManager.show(
                 activity = this,
-                adUnitId = GlobalVariables.interstitialId,
-                remoteFlag = 1 // enabled
-            ) {
-                // onDismissed / failed callback
+                adUnitId = GlobalVariables.rewardedId,
+                remoteFlag = GlobalVariables.rewardedIn4G,
+                onRewarded = {
+                    startActivity(intent)
+                },
+                onSkipped = {
+                    AlertDialog.Builder(this)
+                        .setTitle(getString(R.string.unlock_failed))
+                        .setMessage(getString(R.string.unlock_failed_message))
+                        .setPositiveButton(getString(R.string.ok), null)
+                        .show()
+                }
+            )
+
+        } else {
+            clickCount++
+            prefs.edit { putInt(CLICK_COUNT_KEY, clickCount) }
+
+            val intent = Intent(this@HomeActivity, target)
+
+            if (clickCount % 2 == 0) {
+                InterstitialManager.show(
+                    activity = this,
+                    adUnitId = GlobalVariables.interstitialId,
+                    remoteFlag = 1 // enabled
+                ) {
+                    startActivity(intent)
+                }
+            } else {
                 startActivity(intent)
             }
-        } else {
-            startActivity(intent)
         }
+
     }
 
     @SuppressLint("GestureBackNavigation")
@@ -248,19 +281,18 @@ class HomeActivity : AppCompatActivity() {
         _Intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.mail_feedback_subject))
         _Intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.mail_feedback_message))
         startActivity(Intent.createChooser(_Intent, getString(R.string.title_send_feedback)))
-        Toast.makeText(this@HomeActivity, "Please Send Email for FEEDBACK!", Toast.LENGTH_SHORT)
-            .show()
+        Toast.makeText(this@HomeActivity, getString(R.string.feedback_email_toast), Toast.LENGTH_SHORT).show()
     }
 
     private fun shareApp() {
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "Check out this app!")
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_subject))
             putExtra(
                 Intent.EXTRA_TEXT,
-                "Download this amazing app:\nhttps://play.google.com/store/apps/details?id=${packageName}"
+                getString(R.string.share_text, packageName)
             )
         }
-        startActivity(Intent.createChooser(shareIntent, "Share via"))
+        startActivity(Intent.createChooser(shareIntent, getString(R.string.share_via)))
     }
 }

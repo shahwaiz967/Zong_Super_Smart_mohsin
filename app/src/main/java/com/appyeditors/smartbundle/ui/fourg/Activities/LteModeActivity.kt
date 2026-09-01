@@ -6,7 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
@@ -25,7 +25,7 @@ class LteModeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityLteModeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

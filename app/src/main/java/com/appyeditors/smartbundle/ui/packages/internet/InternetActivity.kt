@@ -1,9 +1,9 @@
-package com.appyeditors.smartbundle.ui.packages.internet
+﻿package com.appyeditors.smartbundle.ui.packages.internet
 
 import android.os.Bundle
 import android.util.Log
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
@@ -13,7 +13,7 @@ import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityAllMainBinding
 import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
-class InternetActivity : AppCompatActivity() {
+class InternetActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAllMainBinding
     private var pagerViewAdapter: InternetPagerViewAdapter? = null
@@ -21,7 +21,7 @@ class InternetActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityAllMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -32,15 +32,15 @@ class InternetActivity : AppCompatActivity() {
         }
 
         // Collapsible banner
-        if (GlobalVariables.bannerAdType.isAdAvailable)
-            AdManager.displayBannerAd(
-                context = this,
-                adLayout = binding.adNative,
-                parentLayout = binding.nativeAd,
-                loadingText = binding.adNativeText,
-                adType = if (GlobalVariables.bannerAdType == 1) 2 else 5,
-                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
-            )
+        AdManager.displayBannerAd(
+            context = this,
+            adLayout = binding.adNative,
+            parentLayout = binding.nativeAd,
+            loadingText = binding.adNativeText,
+            adType = 3,
+            bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+        )
+
 
 
 

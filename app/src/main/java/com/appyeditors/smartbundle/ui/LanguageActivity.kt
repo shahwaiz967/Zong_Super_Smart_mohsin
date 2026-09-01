@@ -1,42 +1,39 @@
 package com.appyeditors.smartbundle.ui
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.os.Bundle
-import android.view.View
-import android.widget.RadioButton
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.databinding.ActivityLanguageBinding
-import androidx.core.content.edit
+import com.appyeditors.smartbundle.utils.LocaleHelper
 
-class LanguageActivity : AppCompatActivity() {
+class LanguageActivity : BaseActivity() {
 
     private lateinit var binding: ActivityLanguageBinding
-    private lateinit var prefs: SharedPreferences
-    private val PREF_SELECTED_LANG = "selected_language"
-    private var currentSelectedLang = "English"
+    private var currentSelectedLang = "en"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLanguageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        prefs = getSharedPreferences("app_settings", MODE_PRIVATE)
-        currentSelectedLang = prefs.getString(PREF_SELECTED_LANG, "en") ?: "en"
+        // Load the currently saved language
+        currentSelectedLang = LocaleHelper.getSavedLanguage(this)
 
         setupSelectionState(currentSelectedLang)
 
-        // Item Click Listeners
+        // Item click listeners
         binding.itemEnglish.setOnClickListener { selectLanguage("en") }
         binding.itemUrdu.setOnClickListener { selectLanguage("ur") }
         binding.itemArabic.setOnClickListener { selectLanguage("ar") }
 
-        // Apply Button
+        // Apply button — save locale and restart whole app
         binding.btnApply.setOnClickListener {
-            prefs.edit { putString(PREF_SELECTED_LANG, currentSelectedLang) }
-            Toast.makeText(this, "Language set to $currentSelectedLang", Toast.LENGTH_SHORT).show()
+            LocaleHelper.setLocale(this, currentSelectedLang)
+            // Restart the entire back-stack so all activities recreate with the new locale
+            val intent = Intent(this, HomeActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
             finish()
         }
     }
@@ -47,7 +44,6 @@ class LanguageActivity : AppCompatActivity() {
     }
 
     private fun setupSelectionState(selected: String) {
-        // Reset all radio buttons and item backgrounds
         val items = listOf(
             Triple(binding.itemEnglish, binding.rbEnglish, "en"),
             Triple(binding.itemArabic, binding.rbArabic, "ar"),

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawer_layout"
@@ -107,7 +107,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Call"
+                            android:text="@string/category_call"
                             android:textColor="#222222"
                             android:textSize="17sp" />
                     </LinearLayout>
@@ -139,7 +139,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Sms"
+                            android:text="@string/category_sms"
                             android:textColor="#222222"
                             android:textSize="17sp" />
                     </LinearLayout>
@@ -171,7 +171,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Internet"
+                            android:text="@string/category_internet"
                             android:textColor="#222222"
                             android:textSize="17sp" />
                     </LinearLayout>
@@ -212,7 +212,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="City"
+                            android:text="@string/category_city"
                             android:textColor="#222222"
                             android:textSize="17sp" />
                     </LinearLayout>
@@ -244,7 +244,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Golbal"
+                            android:text="@string/category_global"
                             android:textColor="#222222"
                             android:textSize="17sp" />
                     </LinearLayout>
@@ -276,12 +276,33 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Device"
+                            android:text="@string/category_device"
                             android:textColor="#222222"
                             android:textSize="17sp" />
                     </LinearLayout>
                 </LinearLayout>
 
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/ad_containerCenter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="@dimen/_5sdp"
+                    android:visibility="gone">
+                    <TextView
+                        android:id="@+id/adNativeTextCenter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/advertisement"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <FrameLayout
+                        android:id="@+id/adBannerCenter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
                 <!-- ===== Banner 1: Internet Speed Test ===== -->
                 <LinearLayout
                     android:id="@+id/btnInternetSpeedTest"
@@ -311,7 +332,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_weight="1"
-                        android:text="Internet Speed Test"
+                        android:text="@string/internet_speed_test"
                         android:textColor="#4A4A4A"
                         android:textSize="18sp"
                         android:textStyle="normal" />
@@ -347,7 +368,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_weight="1"
-                        android:text="Important Sim Codes"
+                        android:text="@string/important_sim_codes"
                         android:textColor="#4A4A4A"
                         android:textSize="18sp"
                         android:textStyle="normal" />
@@ -403,7 +424,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Enjoy 4G"
+                                    android:text="@string/enjoy_4g"
                                     android:textColor="#222222"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -411,7 +432,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Internet"
+                                    android:text="@string/category_internet"
                                     android:textColor="#222222"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -460,7 +481,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Mobile"
+                                    android:text="@string/promo_mobile"
                                     android:textColor="#222222"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -468,7 +489,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Secret Codes"
+                                    android:text="@string/secret_codes"
                                     android:textColor="#444444"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -512,7 +533,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="Advance Balance"
+                            android:text="@string/advance_balance"
                             android:textColor="#666666"
                             android:textSize="10sp" />
                     </LinearLayout>
@@ -544,7 +565,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="Balance Check"
+                            android:text="@string/balance_check"
                             android:textColor="#666666"
                             android:textSize="10sp" />
                     </LinearLayout>
@@ -576,7 +597,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="MB Check"
+                            android:text="@string/mb_check"
                             android:textColor="#666666"
                             android:textSize="10sp" />
                     </LinearLayout>
@@ -608,7 +629,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="Emergency Numbers"
+                            android:text="@string/emergency_numbers"
                             android:textColor="#666666"
                             android:textSize="10sp" />
                     </LinearLayout>
@@ -656,7 +677,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="zong save balance"
+                            android:text="@string/zong_save_balance"
                             android:textColor="#666666"
                             android:textSize="10sp" />
                     </LinearLayout>
@@ -680,7 +701,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
-                                android:text="FREE"
+                                android:text="@string/free_label"
                                 android:textColor="@color/white"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -691,7 +712,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="Free MB"
+                            android:text="@string/free_mb"
                             android:textColor="#666666"
                             android:textSize="10sp" />
                     </LinearLayout>
@@ -713,11 +734,12 @@
             android:layout_height="wrap_content"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent">
+
             <TextView
                 android:id="@+id/adNativeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ADVERTISEMENT"
+                android:text="@string/advertisement"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
 

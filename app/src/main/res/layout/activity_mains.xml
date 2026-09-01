@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="#F6F7F9"
     android:fillViewport="true"
-    tools:context=".ui.fourg.Activities.MainActivity">
+>
 
     <RelativeLayout
         android:id="@+id/headerLayout"
@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:text="4G LTE Setting"
+                android:text="@string/four_g_lte_setting"
                 android:textColor="#1F2937"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -112,7 +112,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
-                        android:text="4G LTE Only"
+                        android:text="@string/four_g_lte_only"
                         android:textColor="#1F2937"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -168,7 +168,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:lineSpacingExtra="2dp"
-                            android:text="Signal Strength\nOf Sim"
+                            android:text="@string/signal_strength_of_sim"
                             android:textColor="#1F2937"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -215,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
-                            android:text="Speed Test"
+                            android:text="@string/speed_test"
                             android:textColor="#1F2937"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -262,7 +262,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
-                            android:text="Data Uses"
+                            android:text="@string/data_uses"
                             android:textColor="#1F2937"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -309,7 +309,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
-                            android:text="Sim Info"
+                            android:text="@string/sim_info"
                             android:textColor="#1F2937"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -348,7 +348,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="How to use ?"
+                        android:text="@string/how_to_use_question"
                         android:textColor="#1F2937"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -396,7 +396,7 @@
                 android:id="@+id/adNativeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ADVERTISEMENT"
+                android:text="@string/advertisement"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

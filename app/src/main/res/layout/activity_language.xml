@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -22,7 +22,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Select the language"
+                android:text="@string/select_the_language"
                 android:textColor="#333333"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
                 android:padding="8dp"
-                android:text="Apply"
+                android:text="@string/apply"
                 android:textColor="#444444"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -79,7 +79,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:text="English"
+                        android:text="@string/lang_english"
                         android:textColor="#333333"
                         android:textSize="16sp" />
 
@@ -112,7 +112,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:text="Urdu"
+                        android:text="@string/lang_urdu"
                         android:textColor="#333333"
                         android:textSize="16sp" />
 
@@ -147,7 +147,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:text="Arabic"
+                        android:text="@string/lang_arabic"
                         android:textColor="#333333"
                         android:textSize="16sp" />
 

@@ -1,9 +1,9 @@
-package com.appyeditors.smartbundle.ui.intro
+﻿package com.appyeditors.smartbundle.ui.intro
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -13,14 +13,14 @@ import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.databinding.ActivityIntroInfoTwoBinding
 import com.appyeditors.smartbundle.model.IntroItem
 
-class IntroInfoTwoActivity : AppCompatActivity() {
+class IntroInfoTwoActivity : BaseActivity() {
     private lateinit var binding: ActivityIntroInfoTwoBinding
     private lateinit var adapter: IntroInfoOneAdapter
     private var selectedUseCase: String = "Daily Package Improve"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityIntroInfoTwoBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

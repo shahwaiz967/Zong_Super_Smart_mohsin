@@ -9,7 +9,7 @@ import android.telephony.SubscriptionManager
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
@@ -29,7 +29,7 @@ class SimInfoActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivitySimInfosBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(binding.mainSee) { v, insets ->

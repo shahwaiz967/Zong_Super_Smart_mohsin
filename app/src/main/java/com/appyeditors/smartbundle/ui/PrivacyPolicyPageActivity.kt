@@ -1,14 +1,14 @@
-package com.appyeditors.smartbundle.ui
+﻿package com.appyeditors.smartbundle.ui
 
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.BaseActivity
 import com.appyeditors.smartbundle.databinding.ActivityPrivacyPolicyBinding
 
-class PrivacyPolicyPageActivity : AppCompatActivity() {
+class PrivacyPolicyPageActivity : BaseActivity() {
 
     private lateinit var binding: ActivityPrivacyPolicyBinding
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -6,7 +6,7 @@ import android.text.Html
 import android.util.Log
 import android.view.View
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.viewpager.widget.ViewPager
@@ -19,8 +19,9 @@ import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 //import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.databinding.ActivityOnboardingKotlinBinding
+import com.appyeditors.smartbundle.ui.BaseActivity
 
-class OnBoardingScreenActivity : AppCompatActivity(), OnNextButtonClickListener {
+class OnBoardingScreenActivity : BaseActivity(), OnNextButtonClickListener {
     lateinit var binding: ActivityOnboardingKotlinBinding
     private lateinit var onboardingAdapter: OnboardingAdapter
     lateinit var fragments: List<Fragment>
@@ -28,7 +29,7 @@ class OnBoardingScreenActivity : AppCompatActivity(), OnNextButtonClickListener 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding =
             ActivityOnboardingKotlinBinding.inflate(layoutInflater).also { setContentView(it.root) }
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->

@@ -1,9 +1,9 @@
-package com.appyeditors.smartbundle.ui.intro
+﻿package com.appyeditors.smartbundle.ui.intro
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
@@ -11,12 +11,12 @@ import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.databinding.ActivityGetStartedBinding
 import com.appyeditors.smartbundle.ui.HomeActivity
 
-class GetStartedActivity : AppCompatActivity() {
+class GetStartedActivity : BaseActivity() {
     private lateinit var binding: ActivityGetStartedBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityGetStartedBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

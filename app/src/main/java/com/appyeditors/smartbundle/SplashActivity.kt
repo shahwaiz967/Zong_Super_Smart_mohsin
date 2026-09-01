@@ -11,11 +11,12 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import android.view.animation.LinearInterpolator
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.config.RemoteConfigs
 import com.appyeditors.smartbundle.ads.managers.AppOpenSplashManager
@@ -36,7 +37,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : BaseActivity() {
 
     private val TAG = "SplashActivity"
     private lateinit var binding: ActivitySplashBinding
@@ -57,19 +58,29 @@ class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        GlobalVariables.isItANewUser = isNewUser()
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
+        if (!GlobalVariables.isItANewUser)
+            AdManager.displayBannerAd(
+                context = this, adLayout = findViewById(R.id.adBanner),
+                parentLayout = findViewById(R.id.ad_container),
+                loadingText = findViewById(R.id.adNativeText), adType = 4,
+                bannerId = "",
+                nativeId = GlobalVariables.nativeId
+            )
 
         // Back press disabled on splash
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() { /* blocked */ }
+            override fun handleOnBackPressed() { /* blocked */
+            }
         })
 
         initLoadingDialog()
@@ -144,7 +155,6 @@ class SplashActivity : AppCompatActivity() {
         if (isFinishing || isDestroyed || hasNavigated) return
         if (checkForceUpdate()) return
 
-        GlobalVariables.isItANewUser = isNewUser()
         gatherConsent()
     }
 
@@ -154,11 +164,15 @@ class SplashActivity : AppCompatActivity() {
             .build()
 
         val consentInfo = UserMessagingPlatform.getConsentInformation(this)
-        consentInfo.requestConsentInfoUpdate(this, params,
+        consentInfo.requestConsentInfoUpdate(
+            this, params,
             {
                 if (consentInfo.isConsentFormAvailable) {
                     UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) { formError ->
-                        if (formError != null) Log.e(TAG, "Consent form error: ${formError.message}")
+                        if (formError != null) Log.e(
+                            TAG,
+                            "Consent form error: ${formError.message}"
+                        )
                         // After consent (or if not needed) — init MobileAds
                         if (consentInfo.canRequestAds()) initializeMobileAds()
                     }
@@ -207,6 +221,7 @@ class SplashActivity : AppCompatActivity() {
                     }
                 )
             }
+
             else -> {
                 Log.d(TAG, "Splash ad disabled (splashAdType=${GlobalVariables.splashAdType})")
             }
@@ -229,7 +244,11 @@ class SplashActivity : AppCompatActivity() {
         }
 
         // Show loading dialog for up to 3s waiting for the ad
-        try { loadingDialog?.show() } catch (e: Exception) { Log.e(TAG, "Dialog error: ${e.message}") }
+        try {
+            loadingDialog?.show()
+        } catch (e: Exception) {
+            Log.e(TAG, "Dialog error: ${e.message}")
+        }
 
         Handler(Looper.getMainLooper()).postDelayed({
             if (isFinishing || isDestroyed || hasNavigated) return@postDelayed
@@ -283,12 +302,16 @@ class SplashActivity : AppCompatActivity() {
 
     private fun showUpdateDialog() {
         AlertDialog.Builder(this)
-            .setTitle("Update Required")
-            .setMessage("Please update the app to continue.")
+            .setTitle(getString(R.string.update_required))
+            .setMessage(getString(R.string.update_message))
             .setCancelable(false)
-            .setPositiveButton("Update") { _, _ ->
-                startActivity(Intent(Intent.ACTION_VIEW,
-                    android.net.Uri.parse("market://details?id=$packageName")))
+            .setPositiveButton(getString(R.string.update)) { _, _ ->
+                startActivity(
+                    Intent(
+                        Intent.ACTION_VIEW,
+                        android.net.Uri.parse("market://details?id=$packageName")
+                    )
+                )
             }
             .show()
     }
@@ -302,7 +325,10 @@ class SplashActivity : AppCompatActivity() {
                 setContentView(view)
                 setCancelable(false)
                 window?.setBackgroundDrawableResource(android.R.color.transparent)
-                window?.setLayout(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT)
+                window?.setLayout(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT
+                )
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to build loading dialog: ${e.message}")
@@ -318,9 +344,12 @@ class SplashActivity : AppCompatActivity() {
 
     private fun isInternetAvailable(): Boolean {
         return try {
-            val cm = getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+            val cm =
+                getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
             val info = cm.activeNetworkInfo
             info != null && info.isConnected
-        } catch (e: Exception) { false }
+        } catch (e: Exception) {
+            false
+        }
     }
 }

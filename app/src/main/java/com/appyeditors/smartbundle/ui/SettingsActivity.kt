@@ -1,18 +1,18 @@
-package com.appyeditors.smartbundle.ui
+﻿package com.appyeditors.smartbundle.ui
 
 import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.appcompat.app.AppCompatDelegate
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.databinding.ActivitySettingsBinding
 import com.appyeditors.smartbundle.ui.devicecodes.ui.onboarding.OnBoardingScreenActivity
 import com.appyeditors.smartbundle.ui.devicecodes.ui.tip.TipsActivity
 
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
     private lateinit var prefs: SharedPreferences

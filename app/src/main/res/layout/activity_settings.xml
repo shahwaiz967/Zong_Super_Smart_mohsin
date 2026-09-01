@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -32,7 +32,7 @@
                 android:layout_weight="1"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:text="Settings"
+                android:text="@string/settings"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -77,7 +77,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Ad Banner"
+                            android:text="@string/ad_banner"
                             android:textColor="#AAAAAA"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -90,7 +90,7 @@
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginBottom="8dp"
                     android:fontFamily="sans-serif-medium"
-                    android:text="App Preferences"
+                    android:text="@string/app_preferences"
                     android:textColor="#8AC23E"
                     android:textSize="12sp"
                     android:textAllCaps="true"
@@ -143,14 +143,14 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="sans-serif-medium"
-                                    android:text="App Language"
+                                    android:text="@string/app_language"
                                     android:textColor="#1A1A2E"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Select your preferred language"
+                                    android:text="@string/select_preferred_language"
                                     android:textColor="#9E9E9E"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -201,14 +201,14 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="sans-serif-medium"
-                                    android:text="Dark Mode"
+                                    android:text="@string/dark_mode"
                                     android:textColor="#1A1A2E"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Switch app theme"
+                                    android:text="@string/switch_app_theme"
                                     android:textColor="#9E9E9E"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -259,14 +259,14 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="sans-serif-medium"
-                                    android:text="Remove Ad"
+                                    android:text="@string/remove_ad"
                                     android:textColor="#1A1A2E"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Enjoy ad-free experience"
+                                    android:text="@string/enjoy_ad_free"
                                     android:textColor="#9E9E9E"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -279,7 +279,7 @@
                                 android:fontFamily="sans-serif-medium"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="3dp"
-                                android:text="PRO"
+                                android:text="@string/pro_badge"
                                 android:textColor="@color/white"
                                 android:textSize="10sp" />
                         </LinearLayout>
@@ -324,7 +324,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="sans-serif-medium"
-                                    android:text="How to use"
+                                    android:text="@string/how_to_use"
                                     android:textColor="#1A1A2E"
                                     android:textSize="15sp" />
 
@@ -353,7 +353,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="8dp"
                     android:fontFamily="sans-serif-medium"
-                    android:text="Legal"
+                    android:text="@string/legal"
                     android:textColor="#8AC23E"
                     android:textSize="12sp"
                     android:textAllCaps="true"
@@ -400,14 +400,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif-medium"
-                                android:text="Privacy Policy"
+                                android:text="@string/privacy_policy"
                                 android:textColor="#1A1A2E"
                                 android:textSize="15sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Read our privacy terms"
+                                android:text="@string/read_privacy_terms"
                                 android:textColor="#9E9E9E"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -428,7 +428,7 @@
                     android:layout_marginTop="22dp"
                     android:layout_marginBottom="8dp"
                     android:fontFamily="sans-serif-medium"
-                    android:text="Connect With Us"
+                    android:text="@string/connect_with_us"
                     android:textColor="#8AC23E"
                     android:textSize="12sp"
                     android:textAllCaps="true"
@@ -480,14 +480,14 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="sans-serif-medium"
-                                    android:text="Share"
+                                    android:text="@string/share"
                                     android:textColor="#1A1A2E"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Share app with friends"
+                                    android:text="@string/share_app_with_friends"
                                     android:textColor="#9E9E9E"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -538,14 +538,14 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="sans-serif-medium"
-                                    android:text="Rate us"
+                                    android:text="@string/rate_us"
                                     android:textColor="#1A1A2E"
                                     android:textSize="15sp" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Give us 5 stars on Play Store"
+                                    android:text="@string/give_5_stars"
                                     android:textColor="#9E9E9E"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -579,7 +579,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Ad Banner"
+                            android:text="@string/ad_banner"
                             android:textColor="#AAAAAA"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -592,7 +592,7 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="22dp"
                     android:gravity="center"
-                    android:text="Zong Smart Bundle v1.0"
+                    android:text="@string/app_version"
                     android:textColor="#BDBDBD"
                     android:textSize="12sp"
                     android:layout_marginHorizontal="16dp" />

@@ -1,8 +1,8 @@
-package com.appyeditors.smartbundle.ui.packages
+﻿package com.appyeditors.smartbundle.ui.packages
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -12,9 +12,10 @@ import com.appyeditors.smartbundle.model.Package
 import com.facebook.ads.NativeAdLayout
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
 
-class CityActivity : AppCompatActivity() {
+class CityActivity : BaseActivity() {
     private lateinit var binding: ActivityOtherBinding
     private lateinit var adapter: PacakagesAllAdapter
     private val productList = ArrayList<Package>()
@@ -23,7 +24,7 @@ class CityActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityOtherBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -34,10 +35,13 @@ class CityActivity : AppCompatActivity() {
         }
 
         AdManager.displayBannerAd(
-            this,
-            findViewById(R.id.adNative),
-            findViewById(R.id.nativeAd),
-            findViewById(R.id.adNativeText), 1, "", ""
+            context = this,
+            adLayout = findViewById(R.id.adNative),
+            parentLayout = findViewById(R.id.nativeAd),
+            loadingText = findViewById(R.id.adNativeText),
+            adType = 3,
+            bannerId = GlobalVariables.collapsibleBannerId,
+            nativeId = ""
         )
 
 //        fbAdmanager = FbAdmanager(this)

@@ -1,8 +1,8 @@
-package com.appyeditors.smartbundle.ui.packages.allinone
+﻿package com.appyeditors.smartbundle.ui.packages.allinone
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.fbAds.FbAdmanager
@@ -10,19 +10,22 @@ import com.facebook.ads.NativeAdLayout
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
+import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityAllMainBinding
 import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
+import com.google.android.material.tabs.TabLayout
 
-class AllInOneActivity : AppCompatActivity() {
+class AllInOneActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAllMainBinding
     private lateinit var pagerViewAdapter: AllinOnePagerViewAdapter
 
 //    var fbAdmanager: FbAdmanager? = null
 
+    private var adCounter = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityAllMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -38,7 +41,7 @@ class AllInOneActivity : AppCompatActivity() {
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = 5,
+                adType = 3,
                 bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
             )
 
@@ -58,6 +61,25 @@ class AllInOneActivity : AppCompatActivity() {
 
         binding.viewPager.adapter = pagerViewAdapter
         binding.tabs.setupWithViewPager(binding.viewPager)
+        binding.tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(p0: TabLayout.Tab?) {
+                if (adCounter % 3 == 0) {
+                    InterstitialManager.show(
+                        activity = this@AllInOneActivity,
+                        adUnitId = GlobalVariables.interstitialId,
+                        remoteFlag = 1
+                    ) {
+                        adCounter++
+                    }
+                }
+            }
+
+            override fun onTabUnselected(p0: TabLayout.Tab?) {
+            }
+
+            override fun onTabReselected(p0: TabLayout.Tab?) {
+            }
+        })
     }
 
     override fun onBackPressed() {

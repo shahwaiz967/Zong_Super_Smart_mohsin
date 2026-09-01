@@ -1,11 +1,11 @@
-package com.appyeditors.smartbundle.ui.devicecodes.ui.brand
+﻿package com.appyeditors.smartbundle.ui.devicecodes.ui.brand
 
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
@@ -17,12 +17,12 @@ import com.appyeditors.smartbundle.ui.devicecodes.adapter.BrandAdapter
 import com.appyeditors.smartbundle.ui.devicecodes.dataholder.BrandData
 import com.appyeditors.smartbundle.R
 
-class BrandActivity : AppCompatActivity() {
+class BrandActivity : BaseActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        this.enableEdgeToEdge()
+        this.
         setContentView(R.layout.activity_device_list)
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main),

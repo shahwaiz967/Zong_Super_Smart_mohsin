@@ -1,12 +1,12 @@
-package com.appyeditors.smartbundle.ui.devicecodes.ui.tip
+﻿package com.appyeditors.smartbundle.ui.devicecodes.ui.tip
 
 import android.os.Bundle
 import android.view.View
 import android.view.animation.AlphaAnimation
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
@@ -14,13 +14,13 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
 
-class TipsDetailActivity : AppCompatActivity() {
+class TipsDetailActivity : BaseActivity() {
 
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        this.enableEdgeToEdge()
+        this.
         setContentView(R.layout.activity_tips_detail)
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main),

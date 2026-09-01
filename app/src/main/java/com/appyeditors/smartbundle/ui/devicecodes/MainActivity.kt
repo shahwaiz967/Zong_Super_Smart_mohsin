@@ -1,11 +1,11 @@
-package com.appyeditors.smartbundle.ui.devicecodes
+﻿package com.appyeditors.smartbundle.ui.devicecodes
 
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import com.appyeditors.smartbundle.ui.BaseActivity
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -20,7 +20,7 @@ import com.appyeditors.smartbundle.ui.devicecodes.ui.device.DeviceInfoActivity
 import com.appyeditors.smartbundle.ui.devicecodes.ui.tip.TipsActivity
 import com.appyeditors.smartbundle.ui.devicecodes.ui.trick.TrickActivity
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityDevicecodeMainBinding
     private lateinit var prefs: SharedPreferences
@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        
         binding = ActivityDevicecodeMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
