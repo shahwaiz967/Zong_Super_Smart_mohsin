@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
@@ -43,7 +44,7 @@ class HomeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -91,7 +92,11 @@ class HomeActivity : BaseActivity() {
                 }
 
                 R.id.nav_remove_ad -> {
-                    Toast.makeText(this, getString(R.string.ad_free_coming_soon), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.ad_free_coming_soon),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
 
                 R.id.nav_how_to_use -> {
@@ -173,7 +178,7 @@ class HomeActivity : BaseActivity() {
         binding.advanceCheckBtn.setOnClickListener { handleClick(AdvanceBalanceActivity::class.java) }
         binding.balancedCheckBtn.setOnClickListener { handleClick(BalanceCheckActivity::class.java) }
 
-        onBackPressedDispatcher.addCallback(this,object : OnBackPressedCallback(true){
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 exitApp()
             }
@@ -206,16 +211,21 @@ class HomeActivity : BaseActivity() {
     }
 
 
-
     private fun exitApp() {
         if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
             binding.drawerLayout.closeDrawer(GravityCompat.START)
         } else {
             val dialogView = layoutInflater.inflate(R.layout.dialog_exit, null)
-            val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+            val dialog = AlertDialog.Builder(this)
                 .setView(dialogView)
                 .setCancelable(true)
                 .create()
+            dialog.window?.setBackgroundDrawable(
+                ContextCompat.getDrawable(
+                    this,
+                    android.R.color.transparent
+                )
+            )
             AdManager.displayBannerAd(
                 context = this, adLayout = dialogView.findViewById(R.id.adNative),
                 parentLayout = dialogView.findViewById(R.id.ad_container),
@@ -256,7 +266,11 @@ class HomeActivity : BaseActivity() {
         _Intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.mail_feedback_subject))
         _Intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.mail_feedback_message))
         startActivity(Intent.createChooser(_Intent, getString(R.string.title_send_feedback)))
-        Toast.makeText(this@HomeActivity, getString(R.string.feedback_email_toast), Toast.LENGTH_SHORT).show()
+        Toast.makeText(
+            this@HomeActivity,
+            getString(R.string.feedback_email_toast),
+            Toast.LENGTH_SHORT
+        ).show()
     }
 
     private fun shareApp() {
