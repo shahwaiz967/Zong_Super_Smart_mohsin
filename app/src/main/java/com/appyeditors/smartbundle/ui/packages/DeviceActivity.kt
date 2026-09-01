@@ -15,13 +15,15 @@ import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
+import com.appyeditors.smartbundle.model.AdItem
 import com.appyeditors.smartbundle.model.Package1
+import com.appyeditors.smartbundle.model.PkgItem
 
 class DeviceActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOtherBinding
     private lateinit var adapter: PacakagesOtherAdapter
-    private val productList = ArrayList<Package1>()
+    private val productList = ArrayList<PkgItem>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +58,7 @@ class DeviceActivity : BaseActivity() {
         // Add package data
         productList.apply {
             add(Package1(1, "Helpline", "111", "", ""))
+            add(AdItem)
             add(Package1(27, "Check Minutes", "*110#", "", ""))
             add(Package1(9, "Check SMS", "*110#", "", ""))
             add(Package1(10, "Check MBs", "*114*1*2#", "", ""))

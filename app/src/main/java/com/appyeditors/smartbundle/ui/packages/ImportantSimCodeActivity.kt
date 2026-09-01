@@ -16,12 +16,13 @@ import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
 import com.appyeditors.smartbundle.model.Package1
+import com.appyeditors.smartbundle.model.PkgItem
 
 class ImportantSimCodeActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOtherBinding
     private lateinit var adapter: PacakagesOtherAdapter
-    private val productList = ArrayList<Package1>()
+    private val productList = ArrayList<PkgItem>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

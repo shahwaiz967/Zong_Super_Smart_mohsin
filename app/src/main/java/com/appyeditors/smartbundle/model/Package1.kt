@@ -6,5 +6,8 @@ class Package1(
     val shortdesc1: String?,
     validity1: String?,
     or: String?
-)
+) : PkgItem
 
+interface PkgItem
+
+data object AdItem : PkgItem

@@ -67,11 +67,12 @@ class AllInOneActivity : BaseActivity() {
                     InterstitialManager.show(
                         activity = this@AllInOneActivity,
                         adUnitId = GlobalVariables.interstitialId,
-                        remoteFlag = 1
+                        remoteFlag = 1,enableTimer = false
                     ) {
-                        adCounter++
+
                     }
                 }
+                adCounter++
             }
 
             override fun onTabUnselected(p0: TabLayout.Tab?) {

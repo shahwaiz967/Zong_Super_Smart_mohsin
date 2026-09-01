@@ -41,12 +41,14 @@ object InterstitialManager {
     fun preload(context: android.content.Context, adUnitId: String) {
         if (mAd != null || adUnitId.isEmpty()) return
         lastAdUnitId = adUnitId
-        InterstitialAd.load(context, adUnitId, AdRequest.Builder().build(),
+        InterstitialAd.load(
+            context, adUnitId, AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
                     mAd = ad
                     Log.d(TAG, "Pre‑loaded interstitial ready")
                 }
+
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     Log.d(TAG, "Pre‑load failed: ${error.message}")
                 }
@@ -66,6 +68,7 @@ object InterstitialManager {
         activity: Activity,
         adUnitId: String,
         remoteFlag: Int = 1,
+        enableTimer: Boolean = true,
         onDismissed: () -> Unit = {}
     ) {
         // ── Guard checks ────────────────────────────────────────────────────────
@@ -77,7 +80,8 @@ object InterstitialManager {
             onDismissed(); return
         }
         if (GlobalVariables.enableCooldown &&
-            System.currentTimeMillis() - lastAdShownTime < GlobalVariables.interstitialCooldownMs) {
+            System.currentTimeMillis() - lastAdShownTime < GlobalVariables.interstitialCooldownMs && enableTimer
+        ) {
             Log.d(TAG, "Skipping — global cooldown active")
             onDismissed(); return
         }
@@ -90,13 +94,16 @@ object InterstitialManager {
                 override fun onAdShowedFullScreenContent() {
                     GlobalVariables.isInterstitialShowing = true
                 }
+
                 override fun onAdDismissedFullScreenContent() {
                     mAd = null
-                    lastAdShownTime = System.currentTimeMillis()
+                    if (enableTimer)
+                        lastAdShownTime = System.currentTimeMillis()
                     GlobalVariables.isInterstitialShowing = false
                     preload(activity.applicationContext, adUnitId)
                     onDismissed()
                 }
+
                 override fun onAdFailedToShowFullScreenContent(error: AdError) {
                     mAd = null
                     GlobalVariables.isInterstitialShowing = false
@@ -150,15 +157,19 @@ object InterstitialManager {
         onLoaded: () -> Unit,
         onFailed: () -> Unit
     ) {
-        if (!GlobalVariables.showAds || adUnitId.isEmpty()) { onFailed(); return }
+        if (!GlobalVariables.showAds || adUnitId.isEmpty()) {
+            onFailed(); return
+        }
 
-        InterstitialAd.load(activity, adUnitId, AdRequest.Builder().build(),
+        InterstitialAd.load(
+            activity, adUnitId, AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
                     mSplashAd = ad
                     Log.d(TAG, "Splash interstitial loaded OK")
                     onLoaded()
                 }
+
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     Log.e(TAG, "Splash load failed: ${error.message}")
                     mSplashAd = null
@@ -184,12 +195,14 @@ object InterstitialManager {
             override fun onAdShowedFullScreenContent() {
                 GlobalVariables.isInterstitialShowing = true
             }
+
             override fun onAdDismissedFullScreenContent() {
                 lastAdShownTime = System.currentTimeMillis()
                 GlobalVariables.isInterstitialShowing = false
                 Log.d(TAG, "Splash ad dismissed by user — navigating")
                 onDismissed()
             }
+
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
                 Log.e(TAG, "Splash ad failed to show: ${error.message}")
                 GlobalVariables.isInterstitialShowing = false
@@ -204,14 +217,20 @@ object InterstitialManager {
     // ── Private helpers ───────────────────────────────────────────────────────
 
     private fun loadAd(activity: Activity, adUnitId: String, onComplete: () -> Unit) {
-        InterstitialAd.load(activity, adUnitId, AdRequest.Builder().build(),
+        InterstitialAd.load(
+            activity, adUnitId, AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) { mAd = ad; onComplete() }
-                override fun onAdFailedToLoad(error: LoadAdError) { mAd = null; onComplete() }
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    mAd = ad; onComplete()
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    mAd = null; onComplete()
+                }
             })
     }
 
-     fun buildDialog(activity: Activity): Dialog {
+    fun buildDialog(activity: Activity): Dialog {
         return try {
             Dialog(activity).apply {
                 val view = LayoutInflater.from(activity).inflate(R.layout.dialog_ad_loading, null)
@@ -225,7 +244,7 @@ object InterstitialManager {
         }
     }
 
-     fun showDialog(activity: Activity, dialog: Dialog) {
+    fun showDialog(activity: Activity, dialog: Dialog) {
         try {
             if (!activity.isFinishing && !activity.isDestroyed) dialog.show()
         } catch (e: Exception) {
@@ -233,8 +252,10 @@ object InterstitialManager {
         }
     }
 
-     fun dismissDialog(dialog: Dialog) {
-        try { if (dialog.isShowing) dialog.dismiss() } catch (e: Exception) {
+    fun dismissDialog(dialog: Dialog) {
+        try {
+            if (dialog.isShowing) dialog.dismiss()
+        } catch (e: Exception) {
             Log.e(TAG, "Error dismissing dialog: ${e.message}")
         }
     }

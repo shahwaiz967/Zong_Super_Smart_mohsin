@@ -11,9 +11,7 @@ import android.view.LayoutInflater
 import android.view.WindowManager
 import android.view.animation.LinearInterpolator
 import androidx.activity.OnBackPressedCallback
-import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.ads.AdManager
@@ -23,11 +21,9 @@ import com.appyeditors.smartbundle.ads.managers.AppOpenSplashManager
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 import com.appyeditors.smartbundle.databinding.ActivitySplashBinding
-import com.appyeditors.smartbundle.ui.HomeActivity
+import com.appyeditors.smartbundle.ui.fourg.BaseActivity
 import com.appyeditors.smartbundle.ui.intro.IntroInfoOneActivity
 import com.google.android.gms.ads.MobileAds
-import com.google.android.ump.ConsentDebugSettings
-import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.google.firebase.FirebaseApp

@@ -8,6 +8,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivityGetStartedBinding
 import com.appyeditors.smartbundle.ui.HomeActivity
 
@@ -25,12 +26,12 @@ class GetStartedActivity : BaseActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
         AdManager.displayBannerAd(
             this, findViewById(R.id.adNative),
-            findViewById(R.id.nativeAd),
-            findViewById(R.id.adNativeText), 5, "", ""
+            findViewById(R.id.ad_container),
+            findViewById(R.id.adNativeText), 3,  GlobalVariables.collapsibleBannerId, ""
         )
+
 
         binding.btnStart.setOnClickListener {
             val intent = Intent(this, HomeActivity::class.java)

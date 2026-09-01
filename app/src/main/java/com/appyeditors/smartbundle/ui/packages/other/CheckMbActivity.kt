@@ -17,12 +17,13 @@ import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.databinding.ActivityOtherBinding
 import com.appyeditors.smartbundle.model.Package1
+import com.appyeditors.smartbundle.model.PkgItem
 import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 
 class CheckMbActivity : BaseActivity() {
     private lateinit var binding: ActivityOtherBinding
     private lateinit var adapter: PacakagesOtherAdapter
-    private var productList = ArrayList<Package1>()
+    private var productList = ArrayList<PkgItem>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

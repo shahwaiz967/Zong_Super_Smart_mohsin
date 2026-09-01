@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
@@ -16,21 +15,20 @@ import com.appyeditors.smartbundle.ads.AdManager
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.InterstitialManager
 import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
-import com.appyeditors.smartbundle.databinding.ActivityMainsBinding
+import com.appyeditors.smartbundle.databinding.ActivityFourgBinding
 import com.appyeditors.smartbundle.ui.SettingsActivity
 import com.appyeditors.smartbundle.ui.fourg.BaseActivity
-import com.appyeditors.smartbundle.ui.fourg.utils.isAdAvailable
 import com.appyeditors.smartbundle.ui.fourg.utils.newScreen
 
 class MainActivity : BaseActivity() {
 
-    lateinit var binding: ActivityMainsBinding
+    lateinit var binding: ActivityFourgBinding
 
     @RequiresApi(Build.VERSION_CODES.S)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        binding = ActivityMainsBinding.inflate(layoutInflater)
+        binding = ActivityFourgBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.mainSee) { v, insets ->

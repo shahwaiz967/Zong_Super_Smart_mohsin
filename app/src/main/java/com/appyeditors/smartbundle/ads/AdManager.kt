@@ -83,13 +83,13 @@ object AdManager {
             )
 
             4 -> {
-                adLayout.minimumHeight = noMediaNativeHeight(context)
+                //adLayout.minimumHeight = noMediaNativeHeight(context)
                 val safeText4 = loadingText ?: TextView(context)
                 loadNativeAdNoMedia(context, adLayout, safeText4, nativeId)
             }
 
             5 -> {
-                adLayout.minimumHeight = mediaNativeHeight(context)
+               // adLayout.minimumHeight = mediaNativeHeight(context)
                 val safeText5 = loadingText ?: TextView(context)
                 loadNativeAdWithMedia(context, adLayout, safeText5, nativeId)
             }

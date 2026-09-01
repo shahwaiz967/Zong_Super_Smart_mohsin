@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.adapter.IntroInfoOneAdapter
 import com.appyeditors.smartbundle.ads.AdManager
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivityIntroInfoTwoBinding
 import com.appyeditors.smartbundle.model.IntroItem
 
@@ -32,8 +33,8 @@ class IntroInfoTwoActivity : BaseActivity() {
 
         AdManager.displayBannerAd(
             this, findViewById(R.id.adNative),
-            findViewById(R.id.nativeAd),
-            findViewById(R.id.adNativeText), 5, "", ""
+            findViewById(R.id.ad_container),
+            findViewById(R.id.adNativeText), 3,  GlobalVariables.collapsibleBannerId, ""
         )
 
         val introItemList = listOf(
