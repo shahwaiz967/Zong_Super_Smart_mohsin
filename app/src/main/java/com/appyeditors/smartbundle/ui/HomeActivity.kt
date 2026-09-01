@@ -217,7 +217,7 @@ class HomeActivity : BaseActivity() {
                 .setCancelable(true)
                 .create()
             AdManager.displayBannerAd(
-                context = this, adLayout = dialogView.findViewById(R.id.adBanner),
+                context = this, adLayout = dialogView.findViewById(R.id.adNative),
                 parentLayout = dialogView.findViewById(R.id.ad_container),
                 loadingText = dialogView.findViewById(R.id.adNativeText), adType = 4,
                 bannerId = "",
