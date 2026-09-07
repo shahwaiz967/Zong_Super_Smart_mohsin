@@ -25,7 +25,7 @@ object GlobalVariables {
     var interstitialSplashId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/1033173712" else "ca-app-pub-8108236472986627/9639848849"
     var nativeId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/2247696110" else "ca-app-pub-8108236472986627/3262142758"
     var appOpenId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9257395921" else "ca-app-pub-8108236472986627/2795093100"
-    var rewardedId = "ca-app-pub-3940256099942544/5224354917"
+    var rewardedId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/5224354917" else "ca-app-pub-8108236472986627/5690690775"
 
     // ─── Splash config ─────────────────────────────────────────────────────────
     /** 1 = App Open, 2 = Interstitial, 0 = No ad */

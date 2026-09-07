@@ -107,7 +107,7 @@ class PacakagesOtherAdapter(
             }
 
             b.button71.setOnClickListener {
-                if (product.shortdesc1!!.contains("*")) {
+                if (!product.shortdesc1.isNullOrEmpty()) {
                     val code = product.shortdesc1!!
                     if (onDialClickListener != null) {
                         // Activity intercepts → can show interstitial first

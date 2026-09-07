@@ -147,4 +147,26 @@
     <string name="countryCOde">ملکی کوڈ:</string>
     <string name="displayName">ڈسپلے نام:</string>
     <string name="mnc">MNC:</string>
+
+    <!-- Free MB Activity -->
+    <string name="free_mb_offers">مفت ایم بی آفرز</string>
+    <string name="new_sim_offer">نیو سم آفر</string>
+    <string name="sim_lagao_offer">سم لگاؤ آفر</string>
+    <string name="new_sim_desc">4000 ایم بی + 1000 زونگ منٹس 7 دن کے لیے</string>
+    <string name="sim_lagao_desc">اگر آپ کی سم 30 دن سے بند ہے تو مفت ایم بی اور منٹس حاصل کریں</string>
+    <string name="activate">ایکٹیویٹ</string>
+    <string name="validity_7_days">7 دن</string>
+    <string name="validity_30_days">30 دن</string>
+    <string name="dial_new_sim">ڈائل کریں *10#</string>
+    <string name="dial_sim_lagao">ڈائل کریں *2244#</string>
+
+    <!-- Balance Save Activity -->
+    <string name="balance_save_title">زونگ بیلنس سیو</string>
+    <string name="balance_save_desc">بیلنس سیو سروس کو فعال کرنے اور انٹرنیٹ بنڈل ختم ہونے کے بعد بیلنس کٹنے سے بچانے کے لیے *4004# ڈائل کریں۔ فعال کرنے کے لیے: *4004# ڈائل کریں ← پری پیڈ/پوسٹ پیڈ منتخب کریں ← تصدیق کریں۔</string>
+    <string name="balance_save_instruction">ایکٹیویٹ کریں: ڈائل کریں *4004# → پری پیڈ/پوسٹ پیڈ منتخب کریں → کنفرم کریں</string>
+    <string name="dial_balance_save">ڈائل کریں *4004#</string>
+    <string name="prepaid_activation">پری پیڈ ایکٹیویشن</string>
+    <string name="postpaid_activation">پوسٹ پیڈ ایکٹیویشن</string>
+    <string name="dial_prepaid_code">ڈائل کریں *4004*1#</string>
+    <string name="dial_postpaid_code">ڈائل کریں *4004*2#</string>
 </resources>

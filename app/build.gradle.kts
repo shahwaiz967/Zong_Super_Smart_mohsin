@@ -14,11 +14,12 @@ android {
         applicationId = "com.appyeditors.smartbundle"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "6.0-b"
+        versionCode = 7
+        versionName = "7.0-c"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    base.archivesName.set("Zong_Super_smart_${defaultConfig.versionName}")
 
         buildTypes {
             release {
@@ -83,6 +84,7 @@ android {
 
 dependencies {
 
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

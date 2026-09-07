@@ -31,7 +31,21 @@ object RewardedAdManager {
 
     // ── Pre‑load ──────────────────────────────────────────────────────────────
     fun preload(context: android.content.Context, adUnitId: String = GlobalVariables.rewardedId) {
+        if (!GlobalVariables.showAds || mAd != null) return
 
+        Log.d(TAG, "preload: starting load for $adUnitId")
+        RewardedAd.load(context, adUnitId, AdRequest.Builder().build(),
+            object : RewardedAdLoadCallback() {
+                override fun onAdLoaded(ad: RewardedAd) {
+                    Log.d(TAG, "preload: Rewarded ad loaded successfully")
+                    mAd = ad
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    Log.e(TAG, "preload: failed to load (code=${error.code}, message=${error.message})")
+                    mAd = null
+                }
+            })
     }
 
     // ── Show ──────────────────────────────────────────────────────────────────
@@ -49,7 +63,9 @@ object RewardedAdManager {
         onRewarded: () -> Unit,
         onSkipped: () -> Unit
     ) {
+        Log.d(TAG, "show: requested. showAds=${GlobalVariables.showAds}, remoteFlag=$remoteFlag, adUnitId=$adUnitId")
         if (!GlobalVariables.showAds || remoteFlag == 0) {
+            Log.d(TAG, "show: ads disabled or remoteFlag is 0. Skipping.")
             onRewarded()
             return
         }
@@ -59,37 +75,44 @@ object RewardedAdManager {
         fun displayAd(ad: RewardedAd) {
             ad.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdShowedFullScreenContent() {
-                    Log.d(TAG, "Rewarded ad showing")
+                    Log.d(TAG, "onAdShowedFullScreenContent: Rewarded ad showing")
                 }
                 override fun onAdDismissedFullScreenContent() {
+                    Log.d(TAG, "onAdDismissedFullScreenContent: Rewarded ad dismissed. userEarned=$userEarned")
                     mAd = null
                     preload(activity.applicationContext, adUnitId)
                     if (userEarned) onRewarded() else onSkipped()
                 }
                 override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                    Log.e(TAG, "onAdFailedToShowFullScreenContent: error code=${error.code}, message=${error.message}")
                     mAd = null
                     preload(activity.applicationContext, adUnitId)
                     onSkipped()
                 }
             }
             ad.show(activity) { _ ->
+                Log.d(TAG, "onUserEarnedReward: User earned reward!")
                 userEarned = true
             }
         }
 
         if (mAd != null) {
+            Log.d(TAG, "show: using pre-loaded ad")
             displayAd(mAd!!)
         } else {
+            Log.d(TAG, "show: no pre-loaded ad, loading on demand...")
             val dialog = buildDialog(activity)
             showDialog(activity, dialog)
             RewardedAd.load(activity, adUnitId, AdRequest.Builder().build(),
                 object : RewardedAdLoadCallback() {
                     override fun onAdLoaded(ad: RewardedAd) {
+                        Log.d(TAG, "onAdLoaded: Rewarded ad loaded successfully")
                         dismissDialog(dialog)
                         mAd = ad
                         displayAd(ad)
                     }
                     override fun onAdFailedToLoad(error: LoadAdError) {
+                        Log.e(TAG, "onAdFailedToLoad: error code=${error.code}, message=${error.message}")
                         dismissDialog(dialog)
                         onSkipped()
                     }

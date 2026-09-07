@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
         android:name=".MyApplication"
@@ -77,8 +77,6 @@
         <activity
             android:name=".ui.HomeActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".ui.devicecodes.MainActivity"
             android:exported="false" />
@@ -106,7 +104,6 @@
         <activity
             android:name=".ui.devicecodes.ui.onboarding.OnBoardingScreenActivity"
             android:exported="false" />
-
         <activity
             android:name=".ui.fourg.Activities.MainActivity"
             android:exported="false" />
@@ -128,6 +125,9 @@
         <activity
             android:name=".ui.fourg.Activities.SignalStrengthActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.packages.other.EmergencyNumbersActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -147,6 +147,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.packages.other.FreeMBActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.packages.other.SaveBalanceActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

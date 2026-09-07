@@ -3,6 +3,7 @@
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.appcompat.app.AlertDialog
 import com.appyeditors.smartbundle.ui.BaseActivity
@@ -19,6 +20,7 @@ import com.appyeditors.smartbundle.ui.devicecodes.ui.brand.BrandActivity
 import com.appyeditors.smartbundle.ui.devicecodes.ui.device.DeviceInfoActivity
 import com.appyeditors.smartbundle.ui.devicecodes.ui.tip.TipsActivity
 import com.appyeditors.smartbundle.ui.devicecodes.ui.trick.TrickActivity
+import timber.log.Timber.Forest.log
 
 class MainActivity : BaseActivity() {
 
@@ -76,7 +78,9 @@ class MainActivity : BaseActivity() {
     }
 
     private fun promptUnlockCodes(onUnlocked: () -> Unit) {
+        Log.d("MainActivity", "promptUnlockCodes: called, remoteFlag=${GlobalVariables.rewardedIn4G}")
         if (GlobalVariables.rewardedIn4G == 0) {
+            Log.d("MainActivity", "promptUnlockCodes: skipping rewarded ad as remoteFlag is 0")
             onUnlocked()
             return
         }
@@ -87,14 +91,17 @@ class MainActivity : BaseActivity() {
             .setCancelable(true)
             .setPositiveButton("Unlock Now") { dialog, _ ->
                 dialog.dismiss()
+                Log.d("MainActivity", "promptUnlockCodes: calling RewardedAdManager.show with ID=${GlobalVariables.rewardedId}")
                 RewardedAdManager.show(
                     activity = this,
                     adUnitId = GlobalVariables.rewardedId,
                     remoteFlag = GlobalVariables.rewardedIn4G,
                     onRewarded = {
+                        Log.d("MainActivity", "promptUnlockCodes: onRewarded callback triggered")
                         onUnlocked()
                     },
                     onSkipped = {
+                        Log.d("MainActivity", "promptUnlockCodes: onSkipped callback triggered")
                         AlertDialog.Builder(this@MainActivity)
                             .setTitle("Unlock Failed")
                             .setMessage("You must watch the full ad to unlock the secret codes.")
@@ -103,7 +110,9 @@ class MainActivity : BaseActivity() {
                     }
                 )
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton("Cancel") { _, _ ->
+                Log.d("MainActivity", "promptUnlockCodes: user clicked Cancel")
+            }
             .show()
     }
 

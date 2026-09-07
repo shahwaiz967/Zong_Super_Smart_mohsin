@@ -147,4 +147,26 @@
     <string name="countryCOde">Country Code:</string>
     <string name="displayName">Display Name:</string>
     <string name="mnc">MNC:</string>
+
+    <!-- Free MB Activity -->
+    <string name="free_mb_offers">Free MB Offers</string>
+    <string name="new_sim_offer">New SIM Offer</string>
+    <string name="sim_lagao_offer">SIM Lagao Offer</string>
+    <string name="new_sim_desc">4,000 MBs + 1,000 Zong minutes for 7 days.</string>
+    <string name="sim_lagao_desc">Get free MBs &amp; minutes if your SIM has been inactive for 30+ days.</string>
+    <string name="activate">Activate</string>
+    <string name="validity_7_days">7 Days</string>
+    <string name="validity_30_days">30 Days</string>
+    <string name="dial_new_sim">Dial *10#</string>
+    <string name="dial_sim_lagao">Dial *2244#</string>
+
+    <!-- Balance Save Activity -->
+    <string name="balance_save_title">Zong Balance Save</string>
+    <string name="balance_save_desc">Dial *4004# to activate Balance Save and prevent balance deduction after your internet bundle expires.Activate: Dial *4004# → Select Prepaid/Postpaid → Confirm.</string>
+    <string name="balance_save_instruction">Activate: Dial *4004# → Select Prepaid/Postpaid → Confirm.</string>
+    <string name="dial_balance_save">Dial *4004#</string>
+    <string name="prepaid_activation">Prepaid Activation</string>
+    <string name="postpaid_activation">Postpaid Activation</string>
+    <string name="dial_prepaid_code">Dial *4004*1#</string>
+    <string name="dial_postpaid_code">Dial *4004*2#</string>
 </resources>

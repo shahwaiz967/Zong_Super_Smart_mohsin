@@ -147,4 +147,26 @@
     <string name="countryCOde">رمز الدولة:</string>
     <string name="displayName">الاسم المعروض:</string>
     <string name="mnc">MNC:</string>
+
+    <!-- Free MB Activity -->
+    <string name="free_mb_offers">عروض MB المجانية</string>
+    <string name="new_sim_offer">عرض SIM الجديد</string>
+    <string name="sim_lagao_offer">عرض SIM Lagao</string>
+    <string name="new_sim_desc">4000 ميجابايت + 1000 دقيقة زونج لمدة 7 أيام</string>
+    <string name="sim_lagao_desc">احصل على ميجابايت ودقائق مجانية إذا كانت شريحتك غير نشطة لمدة 30+ يومًا</string>
+    <string name="activate">تفعيل</string>
+    <string name="validity_7_days">7 أيام</string>
+    <string name="validity_30_days">30 يومًا</string>
+    <string name="dial_new_sim">اتصل *10#</string>
+    <string name="dial_sim_lagao">اتصل *2244#</string>
+
+    <!-- Balance Save Activity -->
+    <string name="balance_save_title">حفظ رصيد زونج</string>
+    <string name="balance_save_desc">اطلب *4004# لتفعيل خدمة حفظ الرصيد ومنع خصم الرصيد بعد انتهاء باقة الإنترنت الخاصة بك. للتفعيل: اطلب *4004# ← اختر مسبق الدفع/آجل الدفع ← تأكيد.</string>
+    <string name="balance_save_instruction">التفعيل: اتصل بـ *4004# ← حدد مسبق الدفع/مؤجل الدفع ← تأكيد.</string>
+    <string name="dial_balance_save">اتصل *4004#</string>
+    <string name="prepaid_activation">تنشيط مسبق الدفع</string>
+    <string name="postpaid_activation">تنشيط مؤجل الدفع</string>
+    <string name="dial_prepaid_code">اتصل *4004*1#</string>
+    <string name="dial_postpaid_code">اتصل *4004*2#</string>
 </resources>

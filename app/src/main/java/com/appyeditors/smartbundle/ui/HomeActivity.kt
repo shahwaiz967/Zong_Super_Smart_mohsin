@@ -31,6 +31,9 @@ import com.appyeditors.smartbundle.ui.packages.internet.InternetActivity
 import com.appyeditors.smartbundle.ui.packages.other.AdvanceBalanceActivity
 import com.appyeditors.smartbundle.ui.packages.other.BalanceCheckActivity
 import com.appyeditors.smartbundle.ui.packages.other.CheckMbActivity
+import com.appyeditors.smartbundle.ui.packages.other.EmergencyNumbersActivity
+import com.appyeditors.smartbundle.ui.packages.other.FreeMBActivity
+import com.appyeditors.smartbundle.ui.packages.other.SaveBalanceActivity
 import com.appyeditors.smartbundle.ui.packages.sms.SmsActivity
 
 class HomeActivity : BaseActivity() {
@@ -147,12 +150,12 @@ class HomeActivity : BaseActivity() {
         binding.cardDeviceCodes.setOnClickListener { handleClick(OnBoardingScreenActivity::class.java) }
 
         // Bottom Utility Icon Clicks
-        binding.emergencyBtn.setOnClickListener { handleClick(BalanceCheckActivity::class.java) }
-        binding.emergencyImg.setOnClickListener { handleClick(BalanceCheckActivity::class.java) }
-        binding.zongSaveBtn.setOnClickListener { handleClick(AdvanceBalanceActivity::class.java) }
-        binding.zongSaveImg.setOnClickListener { handleClick(AdvanceBalanceActivity::class.java) }
-        binding.freeMbBtn.setOnClickListener { handleClick(CheckMbActivity::class.java) }
-        binding.freeMbImg.setOnClickListener { handleClick(CheckMbActivity::class.java) }
+        binding.emergencyBtn.setOnClickListener { handleClick(EmergencyNumbersActivity::class.java) }
+        binding.emergencyImg.setOnClickListener { handleClick(EmergencyNumbersActivity::class.java) }
+        binding.zongSaveBtn.setOnClickListener { handleClick(SaveBalanceActivity::class.java) }
+        binding.zongSaveImg.setOnClickListener { handleClick(SaveBalanceActivity::class.java) }
+        binding.freeMbBtn.setOnClickListener { handleClick(FreeMBActivity::class.java) }
+        binding.freeMbImg.setOnClickListener { handleClick(FreeMBActivity::class.java) }
 
         // Image View Clicks (inner icons)
         binding.allInOneImg.setOnClickListener { handleClick(AllInOneActivity::class.java) }
