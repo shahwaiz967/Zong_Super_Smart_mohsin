@@ -15,8 +15,8 @@ android {
         applicationId = "com.appyeditors.smartbundle"
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "7.0-c"
+        versionCode = 8
+        versionName = "8.0-c"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
