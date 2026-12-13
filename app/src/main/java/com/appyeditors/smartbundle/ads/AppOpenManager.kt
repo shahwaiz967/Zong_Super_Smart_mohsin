@@ -23,15 +23,15 @@ class AppOpenManager {
      * Request an ad
      */
     fun fetchAd(activity: Activity) {
-        // Have unused ad, no need to fetch another.
-        if (isAdAvailable) {
+        val appOpenConfig = GlobalVariables.adsConfig.appOpen
+        if (!GlobalVariables.extraConfig.showAds || !appOpenConfig.isAdEnable || isAdAvailable) {
             return
         }
 
         val request = adRequest
         AppOpenAd.load(
             activity,
-            GlobalVariables.appOpenId,
+            appOpenConfig.adId,
             request,
             object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {

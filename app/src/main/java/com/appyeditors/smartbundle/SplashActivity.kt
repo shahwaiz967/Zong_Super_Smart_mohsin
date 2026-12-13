@@ -65,12 +65,12 @@ class SplashActivity : BaseActivity() {
             insets
         }
         if (!GlobalVariables.isItANewUser)
-            AdManager.displayBannerAd(
-                context = this, adLayout = findViewById(R.id.adBanner),
+            AdManager.displayAd(
+                context = this,
+                adLayout = findViewById(R.id.adBanner),
                 parentLayout = findViewById(R.id.ad_container),
-                loadingText = findViewById(R.id.adNativeText), adType = 4,
-                bannerId = "",
-                nativeId = GlobalVariables.nativeId
+                loadingText = findViewById(R.id.adNativeText),
+                adItem = GlobalVariables.adsConfig.splashNative
             )
 
         // Back press disabled on splash
@@ -83,7 +83,7 @@ class SplashActivity : BaseActivity() {
 
         // Animated progress bar
         ObjectAnimator.ofInt(binding.progressBar, "progress", 0, 100).apply {
-            duration = GlobalVariables.splashLoadingTimerMs
+            duration = GlobalVariables.extraConfig.splashLoadingTimerMs
             interpolator = LinearInterpolator()
             start()
         }
@@ -93,7 +93,7 @@ class SplashActivity : BaseActivity() {
             launch { delay(500); fetchRemoteConfigWithRetry() }
 
             // Wait for the splash timer to complete
-            delay(GlobalVariables.splashLoadingTimerMs)
+            delay(GlobalVariables.extraConfig.splashLoadingTimerMs)
             onSplashTimerComplete()
         }
     }
@@ -188,9 +188,11 @@ class SplashActivity : BaseActivity() {
         MobileAds.initialize(this) {
             Log.d(TAG, "MobileAds SDK initialized")
             // Pre‑load general interstitial for in‑app use
-            InterstitialManager.preload(applicationContext, GlobalVariables.interstitialId)
+            if (GlobalVariables.adsConfig.homeInter.isAdEnable) {
+                InterstitialManager.preload(applicationContext, GlobalVariables.adsConfig.homeInter.adId)
+            }
             // Pre‑load rewarded ads
-            RewardedAdManager.preload(applicationContext)
+            RewardedAdManager.preload(applicationContext, GlobalVariables.adsConfig.fourGRewarded.adId)
             // Now load the splash ad in background
             loadSplashAdInBackground()
         }
@@ -199,14 +201,19 @@ class SplashActivity : BaseActivity() {
     // ── Splash Ad Loading ─────────────────────────────────────────────────────
 
     private fun loadSplashAdInBackground() {
-        if (!GlobalVariables.showAds || !isInternetAvailable()) return
+        if (!GlobalVariables.extraConfig.showAds || !isInternetAvailable()) return
 
-        when (GlobalVariables.splashAdType) {
+        when (GlobalVariables.extraConfig.splashAdType) {
             1, 2 -> {
+                val splashAppOpen = GlobalVariables.adsConfig.splashAppOpen
+                if (!splashAppOpen.isAdEnable) {
+                    Log.d(TAG, "Splash app open ad disabled via RemoteAdsConfig")
+                    return
+                }
                 Log.d(TAG, "Loading splash app open ad")
                 AppOpenSplashManager.loadSplashAd(
                     activity = this,
-                    adUnitId = GlobalVariables.appOpenId,
+                    adUnitId = splashAppOpen.adId,
                     onLoaded = {
                         Log.d(TAG, "Splash app open ad loaded")
                         isAdLoaded = true
@@ -219,7 +226,7 @@ class SplashActivity : BaseActivity() {
             }
 
             else -> {
-                Log.d(TAG, "Splash ad disabled (splashAdType=${GlobalVariables.splashAdType})")
+                Log.d(TAG, "Splash ad disabled (splashAdType=${GlobalVariables.extraConfig.splashAdType})")
             }
         }
     }
@@ -229,7 +236,7 @@ class SplashActivity : BaseActivity() {
     private fun onSplashTimerComplete() {
         if (isFinishing || isDestroyed || hasNavigated) return
 
-        if (!GlobalVariables.showAds || GlobalVariables.splashAdType == 0 || !isInternetAvailable()) {
+        if (!GlobalVariables.extraConfig.showAds || GlobalVariables.extraConfig.splashAdType == 0 || !isInternetAvailable()) {
             navigateToNext(); return
         }
 
@@ -287,7 +294,7 @@ class SplashActivity : BaseActivity() {
             val pkgInfo = packageManager.getPackageInfo(packageName, 0)
             val current = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P)
                 pkgInfo.longVersionCode.toInt() else @Suppress("DEPRECATION") pkgInfo.versionCode
-            if (current < GlobalVariables.forceUpdateVersionCode) {
+            if (current < GlobalVariables.extraConfig.forceUpdateVersionCode) {
                 showUpdateDialog(); true
             } else false
         } catch (e: Exception) {

@@ -39,13 +39,12 @@ class BalanceCheckActivity : BaseActivity() {
 
         // Collapsible banner at bottom
         if (GlobalVariables.bannerAdType.isAdAvailable) {
-            AdManager.displayBannerAd(
+            AdManager.displayAd(
                 context = this,
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = 5,
-                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+                adItem = GlobalVariables.adsConfig.balanceCheckNative
             )
         }
 
@@ -64,11 +63,12 @@ class BalanceCheckActivity : BaseActivity() {
 
         // Interstitial on dial button press
         adapter.setOnDialClickListener { ussdCode ->
-            if (GlobalVariables.interstitialOnDialButton == 1) {
+            val dialInter = GlobalVariables.adsConfig.balanceCheckDialInter
+            if (dialInter.isAdEnable) {
                 InterstitialManager.show(
                     activity = this,
-                    adUnitId = GlobalVariables.interstitialId,
-                    remoteFlag = GlobalVariables.interstitialOnDialButton
+                    adUnitId = dialInter.adId,
+                    remoteFlag = 1
                 ) {
                     dialCode(ussdCode)
                 }

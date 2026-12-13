@@ -31,13 +31,12 @@ class SmsActivity : BaseActivity() {
             insets
         }
         if (GlobalVariables.bannerAdType.isAdAvailable)
-            AdManager.displayBannerAd(
+            AdManager.displayAd(
                 context = this,
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = if (GlobalVariables.bannerAdType == 1) 3 else 5,
-                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+                adItem = GlobalVariables.adsConfig.smsBanner
             )
 
 
@@ -62,11 +61,12 @@ class SmsActivity : BaseActivity() {
                 if (newTab != currentTab) {
                     Log.d("SmsActivity", "Tab switched from $currentTab to $newTab")
                     currentTab = newTab
-                    if (GlobalVariables.interstitialOnTabSwitch == 1) {
+                    val tabInter = GlobalVariables.adsConfig.smsTabInter
+                    if (tabInter.isAdEnable) {
                         InterstitialManager.show(
                             activity = this@SmsActivity,
-                            adUnitId = GlobalVariables.interstitialId,
-                            remoteFlag = GlobalVariables.interstitialOnTabSwitch
+                            adUnitId = tabInter.adId,
+                            remoteFlag = 1
                         )
                     }
                 }

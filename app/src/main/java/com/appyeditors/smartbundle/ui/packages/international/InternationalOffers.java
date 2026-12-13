@@ -39,14 +39,12 @@ public class InternationalOffers extends AppCompatActivity {
         pagerViewAdapter.AddFragment(new China(), "China");
         viewPager.setAdapter(pagerViewAdapter);
         tabs.setupWithViewPager(viewPager);
-        AdManager.INSTANCE.displayBannerAd(
-               this,
+        AdManager.INSTANCE.displayAd(
+                this,
                 findViewById(R.id.adNative),
                 findViewById(R.id.nativeAd),
-              findViewById(R.id.adNativeText),
-             3,
-                GlobalVariables.INSTANCE.getCollapsibleBannerId(),
-                 ""
+                findViewById(R.id.adNativeText),
+                GlobalVariables.INSTANCE.getAdsConfig().getInternationalBanner()
         );
     }
 

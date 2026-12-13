@@ -66,14 +66,12 @@ class PacakagesOtherAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is AdViewHolder) {
-            AdManager.displayBannerAd(
-                context      = context,
-                adLayout     = holder.nativeAdContainer,
+            AdManager.displayAd(
+                context = context,
+                adLayout = holder.nativeAdContainer,
                 parentLayout = holder.nativeAdParent,
-                loadingText  = null,
-                adType       = 4, // 4 = small native without media (loads template_nativead_two)
-                bannerId     = "",
-                nativeId     = GlobalVariables.nativeId
+                loadingText = null,
+                adItem = GlobalVariables.adsConfig.otherListNative
             )
         } else if (holder is ProductViewHolder){
             val product = productList[position] as Package1

@@ -38,13 +38,12 @@ class AdvanceBalanceActivity : BaseActivity() {
         }
 
         if (GlobalVariables.bannerAdType.isAdAvailable)
-            AdManager.displayBannerAd(
+            AdManager.displayAd(
                 context = this,
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType =5,
-                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+                adItem = GlobalVariables.adsConfig.advanceBalanceNative
             )
 
         binding.title.text = "Advanced Balance Check"
@@ -61,11 +60,12 @@ class AdvanceBalanceActivity : BaseActivity() {
 
         // Interstitial on dial button press
         adapter.setOnDialClickListener { ussdCode ->
-            if (GlobalVariables.interstitialOnDialButton == 1) {
+            val dialInter = GlobalVariables.adsConfig.advanceBalanceDialInter
+            if (dialInter.isAdEnable) {
                 InterstitialManager.show(
-                    activity   = this,
-                    adUnitId   = GlobalVariables.interstitialId,
-                    remoteFlag = GlobalVariables.interstitialOnDialButton
+                    activity = this,
+                    adUnitId = dialInter.adId,
+                    remoteFlag = 1
                 ) {
                     dialCode(ussdCode)
                 }

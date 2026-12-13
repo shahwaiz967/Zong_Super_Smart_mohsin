@@ -26,10 +26,12 @@ class GetStartedActivity : BaseActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        AdManager.displayBannerAd(
-            this, findViewById(R.id.adNative),
-            findViewById(R.id.ad_container),
-            findViewById(R.id.adNativeText), 3,  GlobalVariables.collapsibleBannerId, ""
+        AdManager.displayAd(
+            context = this,
+            adLayout = findViewById(R.id.adNative),
+            parentLayout = findViewById(R.id.ad_container),
+            loadingText = findViewById(R.id.adNativeText),
+            adItem = GlobalVariables.adsConfig.getStartedBanner
         )
 
 

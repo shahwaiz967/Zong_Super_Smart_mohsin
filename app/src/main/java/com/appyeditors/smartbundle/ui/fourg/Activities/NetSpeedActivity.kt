@@ -14,7 +14,7 @@ import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
-import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
+import com.appyeditors.smartbundle.ads.AdManager.displayAd
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 import com.appyeditors.smartbundle.databinding.ActivityNetSpeedBinding
@@ -56,10 +56,12 @@ class NetSpeedActivity : BaseActivity(), EasyPermissions.PermissionCallbacks {
             insets
         }
 
-        displayBannerAd(
-            this, binding.adBanner,
-            binding.bannerAd,
-            binding.adNativeText, 3, "", ""
+        displayAd(
+            context = this,
+            adLayout = binding.adBanner,
+            parentLayout = binding.bannerAd,
+            loadingText = binding.adNativeText,
+            adItem = GlobalVariables.adsConfig.netSpeedBanner
         )
 
         handler = Handler(Looper.getMainLooper())
@@ -77,10 +79,11 @@ class NetSpeedActivity : BaseActivity(), EasyPermissions.PermissionCallbacks {
 
         startButton.setOnClickListener {
             if (startButton.text == getString(R.string.start) || startButton.text == getString(R.string.restart_test)) {
+                val rewardedConfig = GlobalVariables.adsConfig.netSpeedRewarded
                 RewardedAdManager.show(
                     activity = this,
-                    adUnitId = GlobalVariables.rewardedId,
-                    remoteFlag = GlobalVariables.rewardedIn4G,
+                    adUnitId = rewardedConfig.adId,
+                    remoteFlag = if (rewardedConfig.isAdEnable) 1 else 0,
                     onRewarded = {
                         startNow()
                     },

@@ -34,6 +34,7 @@ import com.google.android.gms.ads.nativead.MediaView
 import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.gms.ads.nativead.NativeAdView
 import com.appyeditors.smartbundle.R
+import com.appyeditors.smartbundle.ads.config.AdItem
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.DialogAdBinding
 
@@ -48,6 +49,29 @@ object AdManager {
 
     private var lastAdTime: Long = 0
 
+
+    // Display ad directly from a Remote Config AdItem
+    fun displayAd(
+        context: Context,
+        adLayout: FrameLayout,
+        parentLayout: ConstraintLayout,
+        loadingText: TextView?,
+        adItem: AdItem
+    ) {
+        if (!GlobalVariables.extraConfig.showAds || !adItem.isAdEnable || adItem.adSize == 0) {
+            parentLayout.visibility = View.GONE
+            return
+        }
+        displayBannerAd(
+            context = context,
+            adLayout = adLayout,
+            parentLayout = parentLayout,
+            loadingText = loadingText,
+            adType = adItem.adSize,
+            bannerId = adItem.adId,
+            nativeId = adItem.adId
+        )
+    }
 
     // Display different types of ads
     fun displayBannerAd(
@@ -113,7 +137,7 @@ object AdManager {
         loadingText: TextView,
         nativeId: String
     ) {
-        val adUnitId = GlobalVariables.nativeId
+        val adUnitId = nativeId.ifBlank { GlobalVariables.nativeId }
 
         val builder = AdLoader.Builder(context, adUnitId)
         builder.forNativeAd { ad ->
@@ -150,7 +174,7 @@ object AdManager {
         loadingText: TextView,
         nativeId: String
     ) {
-        val adUnitId = GlobalVariables.nativeId
+        val adUnitId = nativeId.ifBlank { GlobalVariables.nativeId }
 
         val builder = AdLoader.Builder(context, adUnitId)
         builder.forNativeAd { ad ->
@@ -262,7 +286,7 @@ object AdManager {
         loadingText: TextView?,
         bannerId: String
     ) {
-        val adUnitId = GlobalVariables.bannerId
+        val adUnitId = bannerId.ifBlank { GlobalVariables.bannerId }
 
         bannerAd = AdView(context)
         bannerAd?.adUnitId = adUnitId
@@ -294,7 +318,7 @@ object AdManager {
         bannerId: String,
         loadingText: TextView?
     ) {
-        val adUnitId = GlobalVariables.collapsibleBannerId
+        val adUnitId = bannerId.ifBlank { GlobalVariables.collapsibleBannerId }
 
         val adView = AdView(context)
         adView.setAdSize(getAdSize(context, adLayout))

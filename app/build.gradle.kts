@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.hilt.android)   // ✅ ADD THIS
     alias(libs.plugins.google.services) // ✅ Firebase
+    alias(libs.plugins.kotlin.serialization)
     id("org.jetbrains.kotlin.kapt")
 }
 
@@ -131,5 +132,8 @@ dependencies {
 
     // UMP Consent
     implementation(libs.ump)
+
+    // Kotlinx Serialization
+    implementation(libs.kotlinx.serialization.json)
 
 }

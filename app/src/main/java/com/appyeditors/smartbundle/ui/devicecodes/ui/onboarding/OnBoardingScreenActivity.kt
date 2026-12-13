@@ -37,13 +37,12 @@ class OnBoardingScreenActivity : BaseActivity(), OnNextButtonClickListener {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        AdManager.displayBannerAd(
+        AdManager.displayAd(
             context = this,
             adLayout = binding.adNative,
             parentLayout = binding.nativeAd,
             loadingText = binding.adNativeText,
-            adType =3,
-            bannerId = GlobalVariables.collapsibleBannerId, nativeId = ""
+            adItem = GlobalVariables.adsConfig.deviceCodesOnboardingBanner
         )
 
 

@@ -38,13 +38,12 @@ class DeviceActivity : BaseActivity() {
         }
 
         // Collapsible banner
-        AdManager.displayBannerAd(
-            this,
-            binding.adNative,
-            binding.nativeAd,
-            binding.adNativeText,
-            3,
-            "", ""
+        AdManager.displayAd(
+            context = this,
+            adLayout = binding.adNative,
+            parentLayout = binding.nativeAd,
+            loadingText = binding.adNativeText,
+            adItem = GlobalVariables.adsConfig.deviceOffersBanner
         )
 
         binding.back.setOnClickListener { finish() }
@@ -173,11 +172,12 @@ class DeviceActivity : BaseActivity() {
 
         // Interstitial on dial button press
         adapter.setOnDialClickListener { ussdCode ->
-            if (GlobalVariables.interstitialOnDialButton == 1) {
+            val dialInter = GlobalVariables.adsConfig.deviceOffersDialInter
+            if (dialInter.isAdEnable) {
                 InterstitialManager.show(
-                    activity   = this,
-                    adUnitId   = GlobalVariables.interstitialId,
-                    remoteFlag = GlobalVariables.interstitialOnDialButton
+                    activity = this,
+                    adUnitId = dialInter.adId,
+                    remoteFlag = 1
                 ) {
                     dialCode(ussdCode)
                 }

@@ -44,17 +44,22 @@ class MainActivity : BaseActivity() {
         }
 
         // Preload general ads
-        InterstitialManager.preload(applicationContext, GlobalVariables.interstitialId)
-        RewardedAdManager.preload(applicationContext)
+        val interConfig = GlobalVariables.adsConfig.deviceCodesInter
+        val rewardedConfig = GlobalVariables.adsConfig.deviceCodesRewarded
+        if (interConfig.isAdEnable) {
+            InterstitialManager.preload(applicationContext, interConfig.adId)
+        }
+        if (rewardedConfig.isAdEnable) {
+            RewardedAdManager.preload(applicationContext, rewardedConfig.adId)
+        }
 
-        // Banner ad
-        AdManager.displayBannerAd(
-            this,
-            binding.adNative,
-            binding.adContainer,
-            binding.adNativeText,
-            4, // collapsible bottom banner
-            GlobalVariables.collapsibleBannerId, GlobalVariables.nativeId
+        // Native ad
+        AdManager.displayAd(
+            context = this,
+            adLayout = binding.adNative,
+            parentLayout = binding.adContainer,
+            loadingText = binding.adNativeText,
+            adItem = GlobalVariables.adsConfig.deviceCodesNative
         )
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
@@ -78,9 +83,10 @@ class MainActivity : BaseActivity() {
     }
 
     private fun promptUnlockCodes(onUnlocked: () -> Unit) {
-        Log.d("MainActivity", "promptUnlockCodes: called, remoteFlag=${GlobalVariables.rewardedIn4G}")
-        if (GlobalVariables.rewardedIn4G == 0) {
-            Log.d("MainActivity", "promptUnlockCodes: skipping rewarded ad as remoteFlag is 0")
+        val rewardedConfig = GlobalVariables.adsConfig.deviceCodesRewarded
+        Log.d("MainActivity", "promptUnlockCodes: called, isEnable=${rewardedConfig.isAdEnable}")
+        if (!rewardedConfig.isAdEnable) {
+            Log.d("MainActivity", "promptUnlockCodes: skipping rewarded ad as disabled")
             onUnlocked()
             return
         }
@@ -91,11 +97,11 @@ class MainActivity : BaseActivity() {
             .setCancelable(true)
             .setPositiveButton("Unlock Now") { dialog, _ ->
                 dialog.dismiss()
-                Log.d("MainActivity", "promptUnlockCodes: calling RewardedAdManager.show with ID=${GlobalVariables.rewardedId}")
+                Log.d("MainActivity", "promptUnlockCodes: calling RewardedAdManager.show with ID=${rewardedConfig.adId}")
                 RewardedAdManager.show(
                     activity = this,
-                    adUnitId = GlobalVariables.rewardedId,
-                    remoteFlag = GlobalVariables.rewardedIn4G,
+                    adUnitId = rewardedConfig.adId,
+                    remoteFlag = 1,
                     onRewarded = {
                         Log.d("MainActivity", "promptUnlockCodes: onRewarded callback triggered")
                         onUnlocked()
@@ -123,11 +129,12 @@ class MainActivity : BaseActivity() {
         val intent = Intent(this@MainActivity, target)
 
         // Show Ad on EVEN clicks, Open Activity on ODD
+        val interConfig = GlobalVariables.adsConfig.deviceCodesInter
         if (clickCount % 2 == 0) {
             InterstitialManager.show(
                 activity = this,
-                adUnitId = GlobalVariables.interstitialId,
-                remoteFlag = 1
+                adUnitId = interConfig.adId,
+                remoteFlag = if (interConfig.isAdEnable) 1 else 0
             ) {
                 startActivity(intent)
             }

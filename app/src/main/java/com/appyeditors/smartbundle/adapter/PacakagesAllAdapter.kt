@@ -43,7 +43,7 @@ class PacakagesAllAdapter(
     // ── Adapter Methods ───────────────────────────────────────────────────────
 
     override fun getItemViewType(position: Int): Int {
-        if (GlobalVariables.showAds && (GlobalVariables.nativeInPackageLists == 1 || shouldShowNative) && productList.isNotEmpty()) {
+        if (GlobalVariables.extraConfig.showAds && (GlobalVariables.adsConfig.packageListNative.isAdEnable || shouldShowNative) && productList.isNotEmpty()) {
             if (position > 0 && (position + 1) % (AD_INTERVAL + 1) == 0) {
                 return VIEW_TYPE_AD
             }
@@ -63,14 +63,12 @@ class PacakagesAllAdapter(
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is AdViewHolder) {
-            AdManager.displayBannerAd(
-                context      = context,
-                adLayout     = holder.nativeAdContainer,
+            AdManager.displayAd(
+                context = context,
+                adLayout = holder.nativeAdContainer,
                 parentLayout = holder.nativeAdParent,
-                loadingText  = null,
-                adType       = 4, // 4 = small native without media (loads template_nativead_two)
-                bannerId     = "",
-                nativeId     = GlobalVariables.nativeId
+                loadingText = null,
+                adItem = GlobalVariables.adsConfig.packageListNative
             )
         } else if (holder is ProductViewHolder) {
             val productIndex = getProductIndexForPosition(position)
@@ -109,7 +107,7 @@ class PacakagesAllAdapter(
 
     override fun getItemCount(): Int {
         val originalSize = productList.size
-        if (GlobalVariables.showAds && GlobalVariables.nativeInPackageLists == 1 && originalSize > 0) {
+        if (GlobalVariables.extraConfig.showAds && GlobalVariables.adsConfig.packageListNative.isAdEnable && originalSize > 0) {
             // Calculate total items with ad slots injected
             val adsCount = originalSize / AD_INTERVAL
             return originalSize + adsCount
@@ -120,7 +118,7 @@ class PacakagesAllAdapter(
     // ── Position Mapping Helpers ──────────────────────────────────────────────
 
     private fun getProductIndexForPosition(position: Int): Int {
-        if (GlobalVariables.showAds && GlobalVariables.nativeInPackageLists == 1) {
+        if (GlobalVariables.extraConfig.showAds && GlobalVariables.adsConfig.packageListNative.isAdEnable) {
             // Subtract the number of ads that appear before this position
             return position - (position + 1) / (AD_INTERVAL + 1)
         }

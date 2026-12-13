@@ -4,7 +4,8 @@ import android.os.Bundle
 import android.widget.TextView
 import androidx.viewpager.widget.ViewPager
 import com.appyeditors.smartbundle.R
-import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
+import com.appyeditors.smartbundle.ads.AdManager.displayAd
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivityBoardingBinding
 import com.appyeditors.smartbundle.ui.fourg.BaseActivity
 import com.appyeditors.smartbundle.ui.fourg.MainAdapters.ImageSliderAdapter
@@ -28,10 +29,12 @@ class BoardingActivity : BaseActivity() {
         binding = ActivityBoardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        displayBannerAd(
-            this, findViewById(R.id.adNative),
-            findViewById(R.id.nativeAd),
-            findViewById(R.id.adNativeText), 5, "", ""
+        displayAd(
+            context = this,
+            adLayout = findViewById(R.id.adNative),
+            parentLayout = findViewById(R.id.nativeAd),
+            loadingText = findViewById(R.id.adNativeText),
+            adItem = GlobalVariables.adsConfig.fourGBoardingAd
         )
 
         binding.doneBtn.setOnClickListener {

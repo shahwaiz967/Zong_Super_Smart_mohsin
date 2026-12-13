@@ -32,13 +32,12 @@ class InternetActivity : BaseActivity() {
         }
 
         // Collapsible banner
-        AdManager.displayBannerAd(
+        AdManager.displayAd(
             context = this,
             adLayout = binding.adNative,
             parentLayout = binding.nativeAd,
             loadingText = binding.adNativeText,
-            adType = 3,
-            bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+            adItem = GlobalVariables.adsConfig.internetBanner
         )
 
 
@@ -65,11 +64,12 @@ class InternetActivity : BaseActivity() {
                 if (newTab != currentTab) {
                     Log.d("InternetActivity", "Tab switched $currentTab → $newTab")
                     currentTab = newTab
-                    if (GlobalVariables.interstitialOnTabSwitch == 1) {
+                    val tabInter = GlobalVariables.adsConfig.internetTabInter
+                    if (tabInter.isAdEnable) {
                         InterstitialManager.show(
                             activity = this@InternetActivity,
-                            adUnitId = GlobalVariables.interstitialId,
-                            remoteFlag = GlobalVariables.interstitialOnTabSwitch
+                            adUnitId = tabInter.adId,
+                            remoteFlag = 1
                         )
                     }
                 }

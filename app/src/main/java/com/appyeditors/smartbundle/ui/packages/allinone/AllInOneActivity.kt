@@ -36,13 +36,12 @@ class AllInOneActivity : BaseActivity() {
         }
 
         if (GlobalVariables.bannerAdType.isAdAvailable)
-            AdManager.displayBannerAd(
+            AdManager.displayAd(
                 context = this,
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = 3,
-                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+                adItem = GlobalVariables.adsConfig.allInOneBanner
             )
 
 
@@ -64,10 +63,12 @@ class AllInOneActivity : BaseActivity() {
         binding.tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(p0: TabLayout.Tab?) {
                 if (adCounter % 4 == 0) {
+                    val tabInter = GlobalVariables.adsConfig.allInOneTabInter
                     InterstitialManager.show(
                         activity = this@AllInOneActivity,
-                        adUnitId = GlobalVariables.interstitialId,
-                        remoteFlag = 1,enableTimer = false
+                        adUnitId = tabInter.adId,
+                        remoteFlag = if (tabInter.isAdEnable) 1 else 0,
+                        enableTimer = false
                     ) {
 
                     }

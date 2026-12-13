@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "1234567890",
-    "project_id": "com-appyeditors-smartbundle",
-    "storage_bucket": "com-appyeditors-smartbundle.appspot.com"
+    "project_number": "256340625987",
+    "project_id": "zong-packages-85ea8",
+    "storage_bucket": "zong-packages-85ea8.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1234567890:android:abcdef123456",
+        "mobilesdk_app_id": "1:256340625987:android:f3c6da94ff7b44b564a2f6",
         "android_client_info": {
           "package_name": "com.appyeditors.smartbundle"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDummyKeyForBuildVerification"
+          "current_key": "AIzaSyCP1ZTch6nB_iRVAjeFpVX4IvgKAQThmz8"
         }
       ],
       "services": {

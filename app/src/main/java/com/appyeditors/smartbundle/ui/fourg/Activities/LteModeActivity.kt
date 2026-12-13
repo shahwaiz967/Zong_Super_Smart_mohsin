@@ -9,7 +9,8 @@ import android.widget.Toast
 import com.appyeditors.smartbundle.ui.fourg.utils.edgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
+import com.appyeditors.smartbundle.ads.AdManager.displayAd
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivityLteModeBinding
 import com.appyeditors.smartbundle.ui.SettingsActivity
 import com.appyeditors.smartbundle.ui.fourg.BaseActivity
@@ -37,13 +38,12 @@ class LteModeActivity : BaseActivity() {
 
         toolbar()
 
-        displayBannerAd(
-            this, binding.adNative,
-            binding.nativeAd,
-            binding.adNativeText,
-            5,
-            "",
-            ""
+        displayAd(
+            context = this,
+            adLayout = binding.adNative,
+            parentLayout = binding.nativeAd,
+            loadingText = binding.adNativeText,
+            adItem = GlobalVariables.adsConfig.lteModeNative
         )
 
         val networkUsage = NetworkUsageManager(this, Util.getSubscriberId(this))

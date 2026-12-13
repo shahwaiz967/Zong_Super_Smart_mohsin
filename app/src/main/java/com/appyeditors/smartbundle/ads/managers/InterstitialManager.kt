@@ -57,7 +57,7 @@ object InterstitialManager {
 
     /**
      * Shows an interstitial ad with a loading dialog.
-     * Respects [GlobalVariables.showAds], [GlobalVariables.enableCooldown], and blocks
+     * Respects [GlobalVariables.extraConfig], and blocks
      * while [GlobalVariables.isAppOpenAdShowing] is true.
      *
      * @param adUnitId  The ad unit to load / show.
@@ -72,15 +72,15 @@ object InterstitialManager {
         onDismissed: () -> Unit = {}
     ) {
         // ── Guard checks ────────────────────────────────────────────────────────
-        if (!GlobalVariables.showAds || remoteFlag == 0) {
+        if (!GlobalVariables.extraConfig.showAds || remoteFlag == 0) {
             onDismissed(); return
         }
         if (GlobalVariables.isAppOpenAdShowing) {
             Log.d(TAG, "Skipping — AppOpen ad is showing")
             onDismissed(); return
         }
-        if (GlobalVariables.enableCooldown &&
-            System.currentTimeMillis() - lastAdShownTime < GlobalVariables.interstitialCooldownMs && enableTimer
+        if (GlobalVariables.extraConfig.enableCooldown &&
+            System.currentTimeMillis() - lastAdShownTime < GlobalVariables.extraConfig.interstitialCooldownMs && enableTimer
         ) {
             Log.d(TAG, "Skipping — global cooldown active")
             onDismissed(); return
@@ -127,7 +127,7 @@ object InterstitialManager {
                 } else {
                     onDismissed()
                 }
-            }, GlobalVariables.interDialogueTimerMs)
+            }, GlobalVariables.extraConfig.interDialogueTimerMs)
         } else {
             // Not pre‑loaded — load now
             mAd = null
@@ -135,7 +135,7 @@ object InterstitialManager {
             val startTime = System.currentTimeMillis()
             loadAd(activity, adUnitId) {
                 val elapsed = System.currentTimeMillis() - startTime
-                val remaining = GlobalVariables.interDialogueTimerMs - elapsed
+                val remaining = GlobalVariables.extraConfig.interDialogueTimerMs - elapsed
                 android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
                     dismissDialog(dialog)
                     if (!activity.isFinishing && !activity.isDestroyed && mAd != null) {
@@ -157,7 +157,7 @@ object InterstitialManager {
         onLoaded: () -> Unit,
         onFailed: () -> Unit
     ) {
-        if (!GlobalVariables.showAds || adUnitId.isEmpty()) {
+        if (!GlobalVariables.extraConfig.showAds || adUnitId.isEmpty()) {
             onFailed(); return
         }
 

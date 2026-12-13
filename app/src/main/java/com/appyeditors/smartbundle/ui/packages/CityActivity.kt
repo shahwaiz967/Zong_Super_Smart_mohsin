@@ -34,14 +34,12 @@ class CityActivity : BaseActivity() {
             insets
         }
 
-        AdManager.displayBannerAd(
+        AdManager.displayAd(
             context = this,
             adLayout = findViewById(R.id.adNative),
             parentLayout = findViewById(R.id.nativeAd),
             loadingText = findViewById(R.id.adNativeText),
-            adType = 3,
-            bannerId = GlobalVariables.collapsibleBannerId,
-            nativeId = ""
+            adItem = GlobalVariables.adsConfig.cityBanner
         )
 
 //        fbAdmanager = FbAdmanager(this)

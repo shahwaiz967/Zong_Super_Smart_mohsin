@@ -31,7 +31,7 @@ object RewardedAdManager {
 
     // ── Pre‑load ──────────────────────────────────────────────────────────────
     fun preload(context: android.content.Context, adUnitId: String = GlobalVariables.rewardedId) {
-        if (!GlobalVariables.showAds || mAd != null) return
+        if (!GlobalVariables.extraConfig.showAds || mAd != null) return
 
         Log.d(TAG, "preload: starting load for $adUnitId")
         RewardedAd.load(context, adUnitId, AdRequest.Builder().build(),
@@ -63,8 +63,8 @@ object RewardedAdManager {
         onRewarded: () -> Unit,
         onSkipped: () -> Unit
     ) {
-        Log.d(TAG, "show: requested. showAds=${GlobalVariables.showAds}, remoteFlag=$remoteFlag, adUnitId=$adUnitId")
-        if (!GlobalVariables.showAds || remoteFlag == 0) {
+        Log.d(TAG, "show: requested. showAds=${GlobalVariables.extraConfig.showAds}, remoteFlag=$remoteFlag, adUnitId=$adUnitId")
+        if (!GlobalVariables.extraConfig.showAds || remoteFlag == 0) {
             Log.d(TAG, "show: ads disabled or remoteFlag is 0. Skipping.")
             onRewarded()
             return

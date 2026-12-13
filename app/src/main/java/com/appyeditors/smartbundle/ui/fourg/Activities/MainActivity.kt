@@ -36,13 +36,12 @@ class MainActivity : BaseActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        AdManager.displayBannerAd(
+        AdManager.displayAd(
             context = this,
             adLayout = binding.adNative,
             parentLayout = binding.nativeAd,
             loadingText = binding.adNativeText,
-            adType =3,
-            bannerId = GlobalVariables.collapsibleBannerId, nativeId = ""
+            adItem = GlobalVariables.adsConfig.fourGBanner
         )
 
         buttonClicks()
@@ -98,7 +97,8 @@ class MainActivity : BaseActivity() {
      * Respects Remote Config flag [GlobalVariables.rewardedIn4G].
      */
     private fun promptUnlockFeature(onUnlocked: () -> Unit) {
-        if (GlobalVariables.rewardedIn4G == 0) {
+        val rewardedConfig = GlobalVariables.adsConfig.fourGRewarded
+        if (!rewardedConfig.isAdEnable) {
             onUnlocked()
             return
         }
@@ -111,8 +111,8 @@ class MainActivity : BaseActivity() {
                 dialog.dismiss()
                 RewardedAdManager.show(
                     activity = this,
-                    adUnitId = GlobalVariables.rewardedId,
-                    remoteFlag = GlobalVariables.rewardedIn4G,
+                    adUnitId = rewardedConfig.adId,
+                    remoteFlag = 1,
                     onRewarded = {
                         onUnlocked()
                     },
@@ -130,10 +130,11 @@ class MainActivity : BaseActivity() {
     }
 
     fun BackBtnClick(view: View) {
+        val backInter = GlobalVariables.adsConfig.fourGBackInter
         InterstitialManager.show(
             activity = this,
-            adUnitId = GlobalVariables.interstitialId,
-            remoteFlag = 1
+            adUnitId = backInter.adId,
+            remoteFlag = if (backInter.isAdEnable) 1 else 0
         ) {
             finish()
         }

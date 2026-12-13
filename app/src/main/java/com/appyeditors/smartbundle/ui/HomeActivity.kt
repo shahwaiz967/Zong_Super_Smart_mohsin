@@ -58,22 +58,25 @@ class HomeActivity : BaseActivity() {
         }
 
         // Preload standard interstitial
-        InterstitialManager.preload(applicationContext, GlobalVariables.interstitialId)
+        val homeInterConfig = GlobalVariables.adsConfig.homeInter
+        if (homeInterConfig.isAdEnable) {
+            InterstitialManager.preload(applicationContext, homeInterConfig.adId)
+        }
 
         // Banner ad at bottom
-        AdManager.displayBannerAd(
-            context = this, adLayout = findViewById(R.id.adBanner),
+        AdManager.displayAd(
+            context = this,
+            adLayout = findViewById(R.id.adBanner),
             parentLayout = findViewById(R.id.ad_container),
-            loadingText = findViewById(R.id.adNativeText), adType = 3,
-            bannerId = GlobalVariables.collapsibleBannerId,
-            nativeId = ""
+            loadingText = findViewById(R.id.adNativeText),
+            adItem = GlobalVariables.adsConfig.homeBanner
         )
-        AdManager.displayBannerAd(
-            context = this, adLayout = findViewById(R.id.adBannerCenter),
+        AdManager.displayAd(
+            context = this,
+            adLayout = findViewById(R.id.adBannerCenter),
             parentLayout = findViewById(R.id.ad_containerCenter),
-            loadingText = findViewById(R.id.adNativeTextCenter), adType = 4,
-            bannerId = "",
-            nativeId = GlobalVariables.nativeId
+            loadingText = findViewById(R.id.adNativeTextCenter),
+            adItem = GlobalVariables.adsConfig.homeNative
         )
 
         // ---- SharedPrefs ----
@@ -198,11 +201,12 @@ class HomeActivity : BaseActivity() {
 
         val intent = Intent(this@HomeActivity, target)
 
+        val homeInter = GlobalVariables.adsConfig.homeInter
         if (clickCount % 2 == 0) {
             InterstitialManager.show(
                 activity = this,
-                adUnitId = GlobalVariables.interstitialId,
-                remoteFlag = 1 // enabled
+                adUnitId = homeInter.adId,
+                remoteFlag = if (homeInter.isAdEnable) 1 else 0
             ) {
                 startActivity(intent)
             }
@@ -229,12 +233,12 @@ class HomeActivity : BaseActivity() {
                     android.R.color.transparent
                 )
             )
-            AdManager.displayBannerAd(
-                context = this, adLayout = dialogView.findViewById(R.id.adNative),
+            AdManager.displayAd(
+                context = this,
+                adLayout = dialogView.findViewById(R.id.adNative),
                 parentLayout = dialogView.findViewById(R.id.ad_container),
-                loadingText = dialogView.findViewById(R.id.adNativeText), adType = 4,
-                bannerId = "",
-                nativeId = GlobalVariables.nativeId
+                loadingText = dialogView.findViewById(R.id.adNativeText),
+                adItem = GlobalVariables.adsConfig.exitDialogNative
             )
             dialogView.findViewById<android.view.View>(R.id.btnCancel)?.setOnClickListener {
                 dialog.dismiss()

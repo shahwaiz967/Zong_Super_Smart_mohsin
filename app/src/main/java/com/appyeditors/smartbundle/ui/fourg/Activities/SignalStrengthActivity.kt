@@ -15,8 +15,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.appyeditors.smartbundle.R
-import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
-//import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
+import com.appyeditors.smartbundle.ads.AdManager.displayAd
+import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.databinding.ActivitySignalStrengthBinding
 import com.appyeditors.smartbundle.ui.fourg.BaseActivity
 import timber.log.Timber
@@ -37,10 +37,12 @@ class SignalStrengthActivity : BaseActivity() {
             insets
         }
 
-        displayBannerAd(
-            this, binding.adBanner,
-            binding.bannerAd,
-            binding.adNativeText, 1, "", ""
+        displayAd(
+            context = this,
+            adLayout = binding.adBanner,
+            parentLayout = binding.bannerAd,
+            loadingText = binding.adNativeText,
+            adItem = GlobalVariables.adsConfig.signalStrengthBanner
         )
 
 

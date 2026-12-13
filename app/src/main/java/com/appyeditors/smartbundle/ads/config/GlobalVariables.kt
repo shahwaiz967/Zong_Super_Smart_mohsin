@@ -14,10 +14,6 @@ object GlobalVariables {
     var isInterstitialShowing: Boolean = false
     var isItANewUser: Boolean = true
 
-    // ─── Master toggle ─────────────────────────────────────────────────────────
-    /** When false, NO ads are shown anywhere in the app. */
-    var showAds: Boolean = true
-
     // ─── Ad Unit IDs ───────────────────────────────────────────────────────────
     var bannerId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/6300978111" else "ca-app-pub-8108236472986627/8514469434"
     var collapsibleBannerId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9214589741" else "ca-app-pub-8108236472986627/8514469434"
@@ -27,10 +23,11 @@ object GlobalVariables {
     var appOpenId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9257395921" else "ca-app-pub-8108236472986627/2795093100"
     var rewardedId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/5224354917" else "ca-app-pub-8108236472986627/5690690775"
 
-    // ─── Splash config ─────────────────────────────────────────────────────────
-    /** 1 = App Open, 2 = Interstitial, 0 = No ad */
-    var splashAdType: Int = 1
-    var splashLoadingTimerMs: Long = 16_000L
+    // ─── Per-screen Remote Ads Config ──────────────────────────────────────────
+    var adsConfig: RemoteAdsConfig = RemoteAdsConfig()
+
+    // ─── Extra Remote Config ───────────────────────────────────────────────────
+    var extraConfig: RemoteExtraConfig = RemoteExtraConfig()
 
     // ─── Interstitial feature flags (1 = enabled, 0 = disabled) ────────────────
     var interstitialOnTabSwitch: Int = 1      // SmsActivity / InternetActivity tab changes
@@ -56,14 +53,4 @@ object GlobalVariables {
     var fourGBannerType: Int = 3
     var secretCodesBannerType: Int = 3
     var onboardingBannerType: Int = 3
-
-    // ─── Cooldown ──────────────────────────────────────────────────────────────
-    var enableCooldown: Boolean = true
-    var interstitialCooldownMs: Long = 30_000L  // 30 seconds global cooldown
-
-    // ─── Misc ─────────────────────────────────────────────────────────────────
-    var forceUpdateVersionCode: Int = 5
-    var interDialogueTimerMs: Long =
-        5_000L     // Loading dialog duration before showing interstitial
-    var privacyPolicyLink: String = "https://appyeditors.blogspot.com/p/privacy-policy.html"
 }

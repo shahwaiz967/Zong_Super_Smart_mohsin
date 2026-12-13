@@ -10,7 +10,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.appyeditors.smartbundle.R
 import com.appyeditors.smartbundle.ads.AdManager
-import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
+import com.appyeditors.smartbundle.ads.AdManager.displayAd
 import com.appyeditors.smartbundle.ads.config.GlobalVariables
 import com.appyeditors.smartbundle.ads.managers.RewardedAdManager
 //import com.appyeditors.smartbundle.ads.AdManager.displayBannerAd
@@ -28,13 +28,12 @@ class SpeedTestActivity : BaseActivity() {
         setContentView(binding.root)
 
         if (GlobalVariables.bannerAdType.isAdAvailable)
-            displayBannerAd(
+            displayAd(
                 context = this,
                 adLayout = binding.adNative,
                 parentLayout = binding.nativeAd,
                 loadingText = binding.adNativeText,
-                adType = if (GlobalVariables.bannerAdType == 1) 2 else 5,
-                bannerId = GlobalVariables.collapsibleBannerId, nativeId = GlobalVariables.nativeId
+                adItem = GlobalVariables.adsConfig.speedTestBanner
             )
 
 
@@ -43,11 +42,12 @@ class SpeedTestActivity : BaseActivity() {
     }
 
     private fun goSeedTest() {
-        binding.textView.setOnClickListener {
+
+            val rewardedConfig = GlobalVariables.adsConfig.speedTestRewarded
             RewardedAdManager.show(
                 activity = this,
-                adUnitId = GlobalVariables.rewardedId,
-                remoteFlag = GlobalVariables.rewardedIn4G,
+                adUnitId = rewardedConfig.adId,
+                remoteFlag = if (rewardedConfig.isAdEnable) 1 else 0,
                 onRewarded = {
                     binding.textView.visibility= View.GONE
                     binding.textView2.visibility= View.VISIBLE
@@ -69,7 +69,6 @@ class SpeedTestActivity : BaseActivity() {
                 }
             )
 
-        }
     }
 
     fun BackBtnClick(view: View) {
