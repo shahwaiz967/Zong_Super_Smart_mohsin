@@ -403,8 +403,8 @@ class RemoteConfigs {
                 val exception = task.exception
                 val msg = when (exception) {
                     is FirebaseRemoteConfigFetchThrottledException -> "Fetch throttled — using cached values"
-                    is FirebaseRemoteConfigClientException         -> "Client error: ${exception.message}"
-                    is FirebaseRemoteConfigServerException         -> "Server error: ${exception.message}"
+                    is FirebaseRemoteConfigClientException -> "Client error: ${exception.message}"
+                    is FirebaseRemoteConfigServerException -> "Server error: ${exception.message}"
                     else -> "Fetch failed: ${exception?.message ?: "Unknown error"}"
                 }
                 Log.e(TAG, msg, exception)
@@ -424,67 +424,14 @@ class RemoteConfigs {
         }
 
         val parsed = json.decodeFromString<RemoteAdsConfig>(rawJson)
-        GlobalVariables.adsConfig = if (BuildConfig.DEBUG) {
-            keepDebugIds(parsed, defaults)
-        } else {
-            keepDefaultIdsIfBlank(parsed, defaults)
-        }
+        GlobalVariables.adsConfig = keepDefaultIdsIfBlank(parsed, defaults)
     }
 
-    private fun keepDebugIds(parsed: RemoteAdsConfig, d: RemoteAdsConfig): RemoteAdsConfig =
-        parsed.copy(
-            appOpen = parsed.appOpen.copy(adId = d.appOpen.adId),
-            splashAppOpen = parsed.splashAppOpen.copy(adId = d.splashAppOpen.adId),
-            splashInter = parsed.splashInter.copy(adId = d.splashInter.adId),
-            splashNative = parsed.splashNative.copy(adId = d.splashNative.adId),
-            introOneBanner = parsed.introOneBanner.copy(adId = d.introOneBanner.adId),
-            introTwoBanner = parsed.introTwoBanner.copy(adId = d.introTwoBanner.adId),
-            getStartedBanner = parsed.getStartedBanner.copy(adId = d.getStartedBanner.adId),
-            deviceCodesOnboardingBanner = parsed.deviceCodesOnboardingBanner.copy(adId = d.deviceCodesOnboardingBanner.adId),
-            fourGBoardingAd = parsed.fourGBoardingAd.copy(adId = d.fourGBoardingAd.adId),
-            homeBanner = parsed.homeBanner.copy(adId = d.homeBanner.adId),
-            homeNative = parsed.homeNative.copy(adId = d.homeNative.adId),
-            homeInter = parsed.homeInter.copy(adId = d.homeInter.adId),
-            exitDialogNative = parsed.exitDialogNative.copy(adId = d.exitDialogNative.adId),
-            allInOneBanner = parsed.allInOneBanner.copy(adId = d.allInOneBanner.adId),
-            allInOneTabInter = parsed.allInOneTabInter.copy(adId = d.allInOneTabInter.adId),
-            internetBanner = parsed.internetBanner.copy(adId = d.internetBanner.adId),
-            internetTabInter = parsed.internetTabInter.copy(adId = d.internetTabInter.adId),
-            smsBanner = parsed.smsBanner.copy(adId = d.smsBanner.adId),
-            smsTabInter = parsed.smsTabInter.copy(adId = d.smsTabInter.adId),
-            cityBanner = parsed.cityBanner.copy(adId = d.cityBanner.adId),
-            internationalBanner = parsed.internationalBanner.copy(adId = d.internationalBanner.adId),
-            deviceOffersBanner = parsed.deviceOffersBanner.copy(adId = d.deviceOffersBanner.adId),
-            deviceOffersDialInter = parsed.deviceOffersDialInter.copy(adId = d.deviceOffersDialInter.adId),
-            importantSimCodesBanner = parsed.importantSimCodesBanner.copy(adId = d.importantSimCodesBanner.adId),
-            importantSimCodesDialInter = parsed.importantSimCodesDialInter.copy(adId = d.importantSimCodesDialInter.adId),
-            packageListNative = parsed.packageListNative.copy(adId = d.packageListNative.adId),
-            otherListNative = parsed.otherListNative.copy(adId = d.otherListNative.adId),
-            advanceBalanceNative = parsed.advanceBalanceNative.copy(adId = d.advanceBalanceNative.adId),
-            advanceBalanceDialInter = parsed.advanceBalanceDialInter.copy(adId = d.advanceBalanceDialInter.adId),
-            balanceCheckNative = parsed.balanceCheckNative.copy(adId = d.balanceCheckNative.adId),
-            balanceCheckDialInter = parsed.balanceCheckDialInter.copy(adId = d.balanceCheckDialInter.adId),
-            checkMbNative = parsed.checkMbNative.copy(adId = d.checkMbNative.adId),
-            checkMbDialInter = parsed.checkMbDialInter.copy(adId = d.checkMbDialInter.adId),
-            emergencyNumbersNative = parsed.emergencyNumbersNative.copy(adId = d.emergencyNumbersNative.adId),
-            emergencyNumbersDialInter = parsed.emergencyNumbersDialInter.copy(adId = d.emergencyNumbersDialInter.adId),
-            deviceCodesNative = parsed.deviceCodesNative.copy(adId = d.deviceCodesNative.adId),
-            deviceCodesRewarded = parsed.deviceCodesRewarded.copy(adId = d.deviceCodesRewarded.adId),
-            deviceCodesInter = parsed.deviceCodesInter.copy(adId = d.deviceCodesInter.adId),
-            fourGBanner = parsed.fourGBanner.copy(adId = d.fourGBanner.adId),
-            fourGRewarded = parsed.fourGRewarded.copy(adId = d.fourGRewarded.adId),
-            fourGBackInter = parsed.fourGBackInter.copy(adId = d.fourGBackInter.adId),
-            dataUsageBanner = parsed.dataUsageBanner.copy(adId = d.dataUsageBanner.adId),
-            lteModeNative = parsed.lteModeNative.copy(adId = d.lteModeNative.adId),
-            netSpeedBanner = parsed.netSpeedBanner.copy(adId = d.netSpeedBanner.adId),
-            netSpeedRewarded = parsed.netSpeedRewarded.copy(adId = d.netSpeedRewarded.adId),
-            signalStrengthBanner = parsed.signalStrengthBanner.copy(adId = d.signalStrengthBanner.adId),
-            simInfoBanner = parsed.simInfoBanner.copy(adId = d.simInfoBanner.adId),
-            speedTestBanner = parsed.speedTestBanner.copy(adId = d.speedTestBanner.adId),
-            speedTestRewarded = parsed.speedTestRewarded.copy(adId = d.speedTestRewarded.adId)
-        )
 
-    private fun keepDefaultIdsIfBlank(parsed: RemoteAdsConfig, d: RemoteAdsConfig): RemoteAdsConfig =
+    private fun keepDefaultIdsIfBlank(
+        parsed: RemoteAdsConfig,
+        d: RemoteAdsConfig
+    ): RemoteAdsConfig =
         parsed.copy(
             appOpen = parsed.appOpen.withFallbackId(d.appOpen.adId),
             splashAppOpen = parsed.splashAppOpen.withFallbackId(d.splashAppOpen.adId),
@@ -560,7 +507,7 @@ class RemoteConfigs {
     }
 
     companion object {
-        const val REMOTE_ADS_CONFIG_KEY = "remote_ads_config"
-        const val REMOTE_EXTRA_CONFIG_KEY = "remote_extra_config"
+        val REMOTE_ADS_CONFIG_KEY get() = if (BuildConfig.DEBUG) "remote_ads_config_test" else "remote_ads_config"
+        val REMOTE_EXTRA_CONFIG_KEY get() = if (BuildConfig.DEBUG) "remote_extra_config_test" else "remote_extra_config"
     }
 }

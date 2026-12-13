@@ -131,7 +131,7 @@
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-8108236472986627~8238620345" />
+            android:value="@string/app_id" />
 
         <property
             android:name="android.adservices.AD_SERVICES_CONFIG"

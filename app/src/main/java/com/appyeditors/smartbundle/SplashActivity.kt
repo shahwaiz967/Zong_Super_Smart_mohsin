@@ -203,32 +203,24 @@ class SplashActivity : BaseActivity() {
     private fun loadSplashAdInBackground() {
         if (!GlobalVariables.extraConfig.showAds || !isInternetAvailable()) return
 
-        when (GlobalVariables.extraConfig.splashAdType) {
-            1, 2 -> {
-                val splashAppOpen = GlobalVariables.adsConfig.splashAppOpen
-                if (!splashAppOpen.isAdEnable) {
-                    Log.d(TAG, "Splash app open ad disabled via RemoteAdsConfig")
-                    return
-                }
-                Log.d(TAG, "Loading splash app open ad")
-                AppOpenSplashManager.loadSplashAd(
-                    activity = this,
-                    adUnitId = splashAppOpen.adId,
-                    onLoaded = {
-                        Log.d(TAG, "Splash app open ad loaded")
-                        isAdLoaded = true
-                    },
-                    onFailed = {
-                        Log.d(TAG, "Splash app open ad failed")
-                        isAdLoaded = false
-                    }
-                )
-            }
-
-            else -> {
-                Log.d(TAG, "Splash ad disabled (splashAdType=${GlobalVariables.extraConfig.splashAdType})")
-            }
+        val splashAppOpen = GlobalVariables.adsConfig.splashAppOpen
+        if (!splashAppOpen.isAdEnable) {
+            Log.d(TAG, "Splash app open ad disabled via RemoteAdsConfig")
+            return
         }
+        Log.d(TAG, "Loading splash app open ad")
+        AppOpenSplashManager.loadSplashAd(
+            activity = this,
+            adUnitId = splashAppOpen.adId,
+            onLoaded = {
+                Log.d(TAG, "Splash app open ad loaded")
+                isAdLoaded = true
+            },
+            onFailed = {
+                Log.d(TAG, "Splash app open ad failed")
+                isAdLoaded = false
+            }
+        )
     }
 
     // ── Timer Complete ────────────────────────────────────────────────────────
